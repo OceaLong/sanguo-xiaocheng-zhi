@@ -1,0 +1,10 @@
+# Normalize source files on every platform. Keep media and font bytes intact.
+* text=auto eol=lf
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.webp binary
+*.mp4 binary
+*.otf binary
+*.ttf binary
+*.glb binary

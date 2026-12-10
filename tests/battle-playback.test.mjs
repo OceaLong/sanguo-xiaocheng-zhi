@@ -1,0 +1,53 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {createPlayback,advancePlayback,updatePlayback,playbackRounds,renderPlaybackFrame,renderPlaybackResult} from '../web/ui/reports/battle-playback.js';
+const report={id:9,title:'麦汀交锋',text:'取得土地',battle:{outcome:'得胜',action:'march',attack:[520,412],defense:[109,0]}};
+const friendly=[{id:'zhaoyun',name:'赵云',troops:171}];
+const make=(round,patch={})=>({round,team:0,actorId:null,action:false,title:'军阵推进',detail:'实录',friendly,enemy:{name:'守军',troops:109},...patch});
+const frames=[make(0),make(1,{actorId:'zhaoyun',action:true,skills:['白马折冲'],title:'白马折冲'}),make(1),make(2),make(0,{team:1}),make(1,{team:1})];
+test('the playback clock, controls and unique army-round jumps only change transient viewing state',()=>{
+  const original=structuredClone(report),p=createPlayback(report,frames);
+  assert.deepEqual(playbackRounds(frames).map(x=>x.index),[0,1,3,4,5]);
+  advancePlayback(p);assert.equal(p.index,1);
+  updatePlayback(p,'battle-toggle');advancePlayback(p);assert.equal(p.index,1);
+  updatePlayback(p,'battle-speed','3');assert.equal(p.speed,3);
+  updatePlayback(p,'battle-round','4');assert.equal(p.index,4);assert.equal(p.playing,false);
+  updatePlayback(p,'battle-next');assert.equal(p.index,5);
+  updatePlayback(p,'battle-toggle');advancePlayback(p);assert.equal(p.finished,true);
+  updatePlayback(p,'battle-restart');assert.equal(p.index,0);assert.equal(p.playing,true);
+  assert.deepEqual(report,original);
+});
+test('only a real skill execution shows a portrait cut-in and end totals use the historical report',()=>{
+  assert.doesNotMatch(renderPlaybackFrame(frames[0],false),/class="battle-cutin"/);
+  const hit=renderPlaybackFrame(frames[1],true);
+  assert.match(hit,/class="battle-cutin"/);assert.match(hit,/data-officer="zhaoyun"/);assert.match(hit,/白马折冲/);
+  assert.doesNotMatch(renderPlaybackFrame(make(1,{actorId:'zhaoyun',skills:[],action:false}),true),/class="battle-cutin"/);
+  assert.match(renderPlaybackResult(report),/520/);assert.match(renderPlaybackResult(report),/412/);
+});
+
+test('report opens on its recorded units, shows real statistics with zero-trigger equipped skills, and keeps legacy logs readable',async()=>{
+  const {renderReportBook,handleReport}=await import('../web/ui/reports/report-book.js');
+  const {createSeasonWorld,order,advance}=await import('../web/domain/campaign/world.js');
+  const {createRoster}=await import('../web/domain/officers/roster.js');
+  const {replayStats}=await import('../web/domain/campaign/replay-data.js');
+  const state={world:createSeasonWorld(1000,77),roster:createRoster(77)};
+  assert.ok(order(state,'march',{team:0,tile:13}).ok);
+  advance(state,state.world.armies[0].busy.at);
+  const report=state.world.reports.find(r=>r.engagements?.length);
+  const ui={tab:'report',report:report.id},ctx={state,ui,render(){}},act=(name,d={})=>handleReport(ctx,name,{dataset:d});
+  const raw=JSON.stringify(report);
+  assert.match(renderReportBook(state,ui),/data-act="battle-watch"/);
+  act('battle-watch');assert.equal(ui.playback.frames[0].round,0);assert.equal(ui.playback.report.id,report.id);
+  act('battle-finish');assert.equal(ui.playback.finished,true);
+  act('battle-exit');assert.equal(ui.playback,null);
+  act('report-detail-tab',{tab:'stats'});assert.match(renderReportBook(state,ui),/净损兵/);
+  act('report-stat-kind',{kind:'skills'});const skills=renderReportBook(state,ui);
+  for(const o of replayStats(report)[0].officers)for(const skill of o.skills)assert.ok(skills.includes(skill.name));
+  assert.equal(JSON.stringify(report),raw);
+  const copy=structuredClone(report);
+  for(const event of copy.engagements[0].trace)event[5]=[];
+  const zero=renderReportBook({world:{...state.world,reports:[copy]}},ui);
+  assert.match(zero,/短兵急袭/);assert.match(zero,/0 次 · 未发动/);
+  const old={id:report.id,title:'旧军报',text:'记录',at:1000,log:['第一段']};
+  assert.doesNotMatch(renderReportBook({world:{...state.world,reports:[old]}},ui),/data-act="battle-watch"/);
+});

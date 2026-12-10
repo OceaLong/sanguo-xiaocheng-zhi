@@ -1,0 +1,270 @@
+/* In-world controls sit on slate so that terrain and unit colours remain legible. */
+#game.field-mode {
+  --edge:rgb(202 220 226 / 33%);
+  --hud-panel:linear-gradient(115deg, #202b32ed, #10191fe8);
+  --hud-ink:#f3f6f7;
+  --hud-secondary:#c5d2d8;
+  --hud-accent:#a9dbe8;
+  color:var(--hud-ink);
+}
+.field-shell {
+  position:fixed; inset:0; isolation:isolate; overflow:hidden;
+  background:#394c53; font:14px/1.4 var(--ui-font); color:var(--hud-ink);
+}
+.landscape-scroll,.field-shade {position:absolute; inset:0}
+.landscape-scroll {overflow:auto; scrollbar-width:none; overscroll-behavior:contain; touch-action:pan-x pan-y; cursor:grab}
+.landscape-scroll.dragging {cursor:grabbing}
+.landscape-scroll::-webkit-scrollbar {display:none}
+.landscape-world {
+  position:relative; isolation:isolate; min-width:100%; min-height:100%;
+  width:150vw; height:84.375vw; background:#576858 url('../art/chuanling-valley.webp') center/100% 100% no-repeat;
+}
+.field-model-layer {position:absolute; inset:0; z-index:0; width:100%; height:100%; pointer-events:none}
+.terrain-detail {position:absolute; inset:0; z-index:-1; overflow:hidden; pointer-events:none}
+.terrain-detail img {position:absolute; display:block; max-width:none; max-height:none; visibility:hidden}
+.territory-lines {position:absolute; inset:0; z-index:1; width:100%; height:100%; overflow:visible}
+.area {stroke:#e2ebec36; stroke-width:.7; vector-effect:non-scaling-stroke; fill:transparent; cursor:pointer; touch-action:pan-x pan-y}
+.area.player {fill:#74b9dc1e; stroke:#80bfdfd9; stroke-width:1.5}
+.area.enemy {fill:#af584520; stroke:#d78a79d9; stroke-width:1.5}
+.area.selected {stroke:#bceaf4; stroke-width:1.8; fill:#bde5ed13}
+.field-march {pointer-events:none}
+.field-march path {fill:none; stroke:#a7dae6; stroke-dasharray:9 7; stroke-width:2.6}
+.field-march.enemy path {stroke:#e99581}
+.field-march circle {fill:#e3f7fa; stroke:#2d5864; stroke-width:2}
+.field-march.enemy circle {fill:#ffd7c8; stroke:#875249}
+.field-shade {pointer-events:none; background:linear-gradient(180deg,#10171d4d,transparent 17%,transparent 74%,#0e171ead)}
+.field-shell .map-tile.field-pin {
+  position:absolute; z-index:2; display:flex; flex-flow:column nowrap; align-items:center; justify-content:center;
+  gap:0; transform:translate(-50%,-35%); width:max-content; height:auto; min-height:39px; min-width:42px;
+  padding:3px 4px; border:0; background:transparent; color:white; box-shadow:none; cursor:pointer; touch-action:pan-x pan-y;
+}
+.field-shell .map-tile.field-pin:before,.field-shell .map-tile.field-pin:after {display:none}
+.place-name {
+  display:inline-flex; align-items:center; gap:4px; padding:2px 6px; font-size:clamp(11px,1vw,15px);
+  font-weight:600; line-height:1.3; letter-spacing:.035em; white-space:nowrap; text-shadow:0 1px 2px #111a1f,0 0 3px #111a1f;
+  background:linear-gradient(90deg,transparent,#17222894 26%,#17222894 76%,transparent);
+}
+.place-name>i {width:4px; height:4px; transform:rotate(45deg); background:#e4edf0; box-shadow:0 1px 1px #152026}
+.field-pin.city .place-name {
+  color:white; background:#19242de8; border:1px solid #b2c5d17a; border-radius:2px;
+  padding:3px 7px; box-shadow:0 2px 4px #10171f5c;
+}
+.field-pin.city .place-name small {border-left:1px solid #c5d9e15c; padding-left:5px; font:500 .67em/1.4 var(--ui-font); color:#d0dfe5; letter-spacing:0}
+.field-pin.capital .place-name {font-size:clamp(15px,1.45vw,22px); font-weight:700; letter-spacing:.045em}
+.field-pin.enemy .place-name {background:#452a29e8}
+.field-pin .standard {
+  display:grid; place-items:center; margin-bottom:2px; width:20px; height:22px; color:#f6fafb;
+  background:#414d52; clip-path:polygon(0 0,100% 0,100% 78%,50% 100%,0 78%); border-top:2px solid #cbd4d8;
+}
+.field-pin.player .standard {background:#3a6776; border-top-color:#afdce6}
+.field-pin.enemy .standard {background:#984e45; border-top-color:#f3b09f}
+.field-pin.selected .place-name,.field-pin:focus-visible .place-name {background:#21363fec; outline:1px solid #b1dce6; color:white}
+.field-shell button,.field-mode .dock button {font-family:inherit}
+.field-bar {
+  position:absolute; top:0; left:0; right:0; display:flex; align-items:center; gap:clamp(8px,1.6vw,28px);
+  height:clamp(47px,7.6vh,68px); padding:0 max(12px,2vw);
+  border-bottom:1px solid #d7e3e036; background:linear-gradient(97deg,#121b21f5,#19242bdd 68%,#10181de8);
+  box-shadow:0 2px 8px #0c131930;
+}
+.field-brand {display:flex; align-items:center; gap:9px; min-height:42px; border:0; padding:0; background:transparent; color:white; text-align:left; white-space:nowrap}
+.field-brand>i {
+  width:31px; height:35px; display:grid; place-items:center; color:#fdf4eb; background:linear-gradient(120deg,#b85f52,#843f38);
+  font:700 22px/1 var(--ui-font); clip-path:polygon(0 0,100% 0,100% 100%,52% 90%,0 100%);
+}
+.field-brand>span,.field-stock>span {display:grid}
+.field-brand strong {font-size:clamp(16px,1.64vw,24px); font-weight:650; letter-spacing:.09em; line-height:1.15}
+.field-brand small {margin-top:1px; font:500 10px/1.4 var(--ui-font); color:var(--hud-secondary); letter-spacing:.04em}
+.field-stocks {display:flex; align-items:center; justify-content:space-evenly; flex:1; max-width:940px; margin:auto; min-width:0}
+.field-stock {display:flex; align-items:center; gap:7px; border-left:1px solid #c8d8dd34; padding:0 clamp(7px,1.65vw,27px); white-space:nowrap}
+.field-stock>i {display:grid; place-items:center; color:#c6d3da}
+.field-stock.grain>i {color:#d7cba9}
+.field-stock.wood>i {color:#afc5b0}
+.field-stock.tickets>i {color:#d2b7a7}
+.field-stock small {font:500 10px/1.16 var(--ui-font); color:#c6d1d6}
+.field-stock b {font:650 clamp(14px,1.43vw,21px)/1.16 var(--ui-font); font-variant-numeric:tabular-nums; letter-spacing:.015em}
+.field-stock em {font:500 10px/1 var(--ui-font); color:#a8d4ca}
+.field-guide,.field-tool-row button,.field-drawer>header button {display:grid; place-items:center; background:transparent; color:#eef4f6; border:0; min-width:40px; min-height:40px}
+.field-mode-switch {white-space:nowrap; min-height:44px; font-size:13px; color:var(--hud-ink)}
+.field-side,.field-tools {position:absolute; top:clamp(56px,9.6vh,82px); display:grid}
+.field-side {left:clamp(10px,1.75vw,29px); gap:clamp(7px,1.65vh,16px); width:clamp(121px,13vw,186px)}
+.field-mission,.field-company,.mini-region,.field-tool-row,.field-bottom-actions button {
+  color:var(--hud-ink); border:1px solid var(--edge); border-radius:3px; background:var(--hud-panel); box-shadow:0 2px 5px #0c131947;
+}
+.field-mission {display:flex; align-items:center; justify-content:space-between; gap:5px; width:100%; padding:5px 8px; min-height:36px; font-size:clamp(11px,1vw,15px); font-weight:600}
+.field-mission>svg:first-child {color:#e3aca0}
+.field-mission>svg:last-child {color:var(--hud-secondary)}
+.field-companies {display:grid; gap:5px}
+.field-company {display:flex; align-items:center; width:100%; text-align:left; min-height:51px; gap:7px; padding:3px 6px 3px 3px; overflow:hidden}
+.field-company.chosen {box-shadow:inset 2px 0 #a2d3df,0 2px 5px #0b151947; border-color:#b9d8e38a; background:linear-gradient(105deg,#32444df5,#17232bea)}
+.company-face {
+  flex:0 0 clamp(34px,3.6vw,51px); aspect-ratio:.92; background-color:#52616a; background-image:var(--portrait);
+  background-position:var(--portrait-position); background-size:var(--atlas-size); border-radius:1px;
+}
+.company-lines {display:flex; min-width:0; flex-direction:column}
+.company-lines>b {font-size:clamp(13px,1.2vw,17px); font-weight:650; letter-spacing:.045em; line-height:1.2; color:white}
+.company-lines>small,.company-status {font:500 clamp(10px,.8vw,12px)/1.38 var(--ui-font); color:#d5dfe2; white-space:nowrap}
+.company-status {color:#adccc9}
+.company-status time {font-variant-numeric:tabular-nums}
+.field-tools {right:clamp(10px,1.75vw,29px); justify-items:end; gap:5px}
+.mini-region {width:clamp(99px,10.6vw,149px); padding:3px 3px 0; overflow:hidden}
+.mini-region>svg {width:100%; height:clamp(39px,6.6vh,65px); display:block}
+.mini-region>svg circle {stroke:#17232b; stroke-width:.65}
+.mini-region>span {display:flex; align-items:center; justify-content:space-between; min-height:19px; padding:2px 4px; color:#e9eff0; font-size:10px; font-weight:600; letter-spacing:.035em}
+.mini-region>span>svg {width:13px; height:13px}
+.field-tool-row {display:flex}
+.field-tool-row button {width:34px; height:34px; min-width:0; min-height:0; font:18px/1 var(--ui-font)}
+.field-tool-row button+button {border-left:1px solid #c8d8dd2f}
+.field-tool-row button:disabled {opacity:.42}
+.field-location {position:absolute; left:clamp(12px,2vw,33px); bottom:clamp(13px,2.6vh,29px); display:flex; align-items:center; gap:8px; text-shadow:0 1px 4px #0d151a}
+.loc-diamond {width:11px; height:11px; transform:rotate(45deg); background:#98c9d5; border:2px solid #3e6572; outline:1px solid #d0e6ec}
+.field-location div {display:grid}
+.field-location small {font:550 10px/1.5 var(--ui-font); color:#ebeff0; letter-spacing:.055em}
+.field-location b {font-size:clamp(18px,2.2vw,31px); font-weight:650; line-height:1.2; letter-spacing:.055em}
+.field-bottom-actions {position:absolute; right:clamp(10px,1.75vw,29px); bottom:clamp(10px,2.3vh,26px); display:flex; align-items:center; gap:6px}
+.field-bottom-actions button {padding:8px 11px; display:flex; align-items:center; gap:6px; min-height:40px; white-space:nowrap}
+.field-bottom-actions .field-command {font-weight:700; color:#fff; background:linear-gradient(110deg,#a95144,#93453b); border-color:#dfafa18c; letter-spacing:.06em}
+.field-mode .dock {
+  z-index:4; position:fixed; left:50%; right:auto; transform:translateX(-50%); bottom:clamp(10px,2.3vh,26px);
+  width:max-content; max-width:58vw; margin:0; padding:0; border:1px solid var(--edge); border-radius:3px; overflow:hidden;
+  background:linear-gradient(110deg,#1c282ff2,#101a20ed); box-shadow:0 2px 6px #0b151958;
+}
+.field-mode .dock-inner {display:flex; width:auto; max-width:none; padding:0; gap:0; justify-content:center}
+.field-mode .nav-item {position:relative; display:flex; flex-direction:row; align-items:center; justify-content:center; gap:5px; width:auto; min-width:clamp(48px,5.8vw,90px); min-height:clamp(39px,5.7vh,55px); padding:6px 9px; border:0; border-radius:0; background:transparent; color:#d9e2e7; font-size:clamp(12px,1vw,15px); letter-spacing:.035em}
+.field-mode .nav-item svg {color:#bbcbd2; flex-shrink:0}
+.field-mode .nav-item.current {color:white; background:#9dbdc21e; box-shadow:inset 0 -2px #aad5e1}
+.field-mode .nav-item.current svg {color:#b6deea}
+.field-drawer {
+  position:absolute; z-index:5; top:clamp(52px,8.9vh,77px); bottom:clamp(58px,9vh,86px); right:clamp(8px,1.7vw,27px);
+  width:clamp(310px,29vw,438px); display:flex; flex-direction:column; border:1px solid #9ab1bc8c; border-radius:4px;
+  background:#202b32fa; box-shadow:0 6px 24px #0811166e; color:var(--ink); overflow:hidden;
+}
+.field-drawer>header {display:flex; align-items:center; justify-content:space-between; min-height:39px; padding-left:13px; flex-shrink:0; color:#eef5f8; background:#172128; border-bottom:1px solid var(--line); font:650 13px/1.3 var(--ui-font); letter-spacing:.05em}
+.field-drawer>header button {min-height:36px}
+.drawer-scroll {overflow:auto; overscroll-behavior:contain; min-height:0}
+.field-drawer .panel {background:transparent; border:0; border-radius:0; box-shadow:none; padding:11px 14px}
+.field-drawer .back-to-atlas {display:none}
+.drawer-open .field-tools {display:none}
+.field-drawer .orders {grid-template-columns:repeat(2,minmax(0,1fr))}
+.field-drawer .team {padding:6px}
+.field-brief {padding:10px 15px}
+.field-brief>div {border-top:1px solid var(--line); padding-top:6px}
+.field-brief p {line-height:1.55}
+.gazetteer {display:grid; grid-template-columns:repeat(3,1fr); gap:5px; padding:9px}
+.gazetteer button {display:flex; gap:5px; align-items:center; justify-content:center; padding:6px 2px; min-height:36px; border:1px solid var(--line); border-radius:2px; color:var(--ink); background:var(--raised)}
+.gazetteer button.player {background:#304954; color:#d8eff6}
+.gazetteer button.enemy {background:#523b3a; color:#f2d1c9}
+.gazetteer button[aria-pressed=true] {border-color:#a7cfda}
+.field-alerts {position:absolute; z-index:4; left:50%; top:clamp(53px,8.5vh,76px); transform:translateX(-50%); max-width:56%; width:max-content}
+.field-alerts .absence,.field-alerts .ending {margin:0; padding:6px 10px; color:var(--hud-ink); background:#202e36f5; border:1px solid var(--edge)}
+.field-alerts .absence small {color:var(--hud-secondary)}
+.field-alerts button {color:inherit}
+.screen-reader {position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap}
+@media (max-height:470px) and (orientation:landscape) {
+  .field-bar {height:41px} .field-brand>i {width:24px; height:29px; font-size:17px}
+  .field-brand strong {font-size:16px} .field-brand small {font-size:9px}
+  .field-side,.field-tools {top:47px} .field-side {gap:5px}
+  .field-company {min-height:41px; gap:5px} .company-face {flex-basis:31px}
+  .company-lines>b {font-size:12px} .company-lines>small,.company-status {font-size:10px}
+  .field-drawer {top:44px; bottom:50px; width:min(43vw,365px)}
+  .field-mode .dock,.field-bottom-actions {bottom:6px}
+  .field-mode .nav-item,.field-bottom-actions button {min-height:36px}
+  .field-bottom-actions button {padding:5px 8px} .field-location {bottom:8px}
+  .field-location b {font-size:18px} .field-stock em {display:none} .field-alerts {top:43px}
+}
+@media (min-width:735px) and (max-height:470px) and (orientation:landscape) { .field-stock em {display:inline; font-size:9px} }
+@media (max-width:690px) and (orientation:landscape) {
+  .field-bottom-actions .march-book {font-size:0; gap:0; padding:7px}
+  .field-mode .nav-item {min-width:42px; padding:5px; font-size:11px; gap:3px} .field-mode .nav-item svg {width:16px}
+  .field-stock {padding:0 5px} .field-stock small {font-size:9px} .field-brand {gap:5px} .field-side {width:110px}
+}
+@media (orientation:portrait) {
+  .field-bar {height:67px; flex-wrap:wrap; gap:0; align-content:center; justify-content:space-between; padding:3px 10px}
+  .field-brand {min-height:28px; gap:5px} .field-brand>i {width:21px; height:24px; font-size:14px}
+  .field-brand>span {display:flex; align-items:baseline; gap:8px} .field-brand strong {font-size:16px} .field-brand small {font-size:9px}
+  .field-stocks {order:3; flex:0 0 100%; justify-content:space-between} .field-stock {border:0; padding:0 3px; gap:4px}
+  .field-stock i svg {height:15px; width:15px} .field-stock>span {display:flex; align-items:center; gap:3px}
+  .field-stock em {display:none} .field-guide {min-height:27px; min-width:30px}
+  .field-side,.field-tools {top:74px} .field-side {width:110px; gap:6px}
+  .field-company {min-height:42px; gap:4px} .company-face {flex-basis:30px} .company-lines>b {font-size:12px} .company-lines>small,.company-status {font-size:9px}
+  .field-location,.field-bottom-actions {bottom:78px} .field-alerts {top:auto; bottom:126px; max-width:94%}
+  .field-mode .dock {bottom:12px; max-width:96vw} .field-mode .nav-item {min-width:53px; min-height:47px; flex-direction:column; gap:1px; padding:3px; font-size:11px}
+  .field-mode .nav-item svg {height:17px} .field-drawer {left:7px; right:7px; top:auto; bottom:69px; width:auto; max-height:61vh}
+  .drawer-open .field-location,.drawer-open .field-bottom-actions {visibility:hidden}
+}
+
+.pin-intel {
+  max-width:150px; margin-top:3px; padding:1px 5px; border-radius:2px; color:#eef5f7;
+  background:#17262ddd; font:550 clamp(9px,.76vw,12px)/1.4 var(--ui-font); white-space:nowrap;
+  letter-spacing:0; text-shadow:0 1px 2px #111a20;
+}
+.mini-region>svg .mini-viewport {fill:none; stroke:#f3fbfd; stroke-width:1.3; vector-effect:non-scaling-stroke}
+.field-march {color:#a7d9ea} .field-march.enemy {color:#ed9483}
+.field-march .march-chevron {fill:currentColor; stroke:none}
+.landscape-world.with-models .field-march circle {visibility:hidden}
+
+.field-sprite-layer {position:absolute; inset:0; z-index:0; isolation:isolate; overflow:hidden; pointer-events:none}
+.field-sprite {
+  position:absolute; display:block; transform:translate(-50%,-50%); pointer-events:none;
+  background-image:url('../art/field-forces.webp'); background-size:800% 400%; background-repeat:no-repeat;
+}
+.landscape-world.with-models .field-sprite-layer {display:none}
+.field-sprite-layer ~ .territory-lines .field-march circle {visibility:hidden}
+
+.first-march {position:absolute;z-index:4;left:50%;bottom:clamp(60px,11vh,94px);transform:translateX(-50%);display:flex;align-items:center;gap:14px;max-width:calc(100% - 20px);width:max-content;padding:8px 9px 8px 13px;background:linear-gradient(105deg,#26352df7,#202922f7);color:#f9efd9;border:1px solid #aa976e;border-left:3px solid #d9bc81;box-shadow:0 3px 12px #17191080}
+.first-march-copy {min-width:0;display:grid;gap:2px}.first-march-copy small {font-size:10px;color:#d9be84}.first-march-copy strong {font-size:16px;line-height:1.2}.first-march-copy>span {font-size:12px;color:#d9dace}.first-march-copy time{font-variant-numeric:tabular-nums;white-space:nowrap}
+.first-march-actions {display:flex;align-items:center;gap:5px}.first-march-actions button,.guide-reopen {min-height:44px;min-width:44px}.first-march-actions button{border:1px solid #b7a47e;padding:5px 11px;background:#e0c99b;color:#26291e;font-weight:650;white-space:nowrap}
+.first-march-actions [data-act=guide-skip] {background:transparent;border-color:transparent;color:#d6d4c5;font-weight:400}
+.guiding:not(.with-invasion) .field-mission {display:none}
+@media (max-width:760px),(orientation:landscape) and (max-height:470px) {
+ .guiding .field-companies,.guiding .field-tools,.guiding:not(.drawer-open) .field-location,.guiding:not(.drawer-open) .field-bottom-actions {display:none}
+ .guiding .field-guide,.guiding .field-drawer>header button,.guiding .preview-commit button {min-width:44px;min-height:44px}
+ .guiding .field-guide {padding:2px}
+}
+@media (orientation:portrait){
+ .first-march {bottom:76px;width:calc(100% - 16px);max-width:450px;gap:6px;padding:6px 2px 6px 9px}.first-march-actions {gap:0}.first-march-actions button{padding:2px 5px}.first-march-copy {flex:1}.first-march-copy>span {font-size:11px}
+ .guiding .field-alerts {bottom:169px}
+}
+
+.guiding .guide-target .place-name {border:1px solid #ebd79c;background:#324034f2;color:#fff3cf;box-shadow:0 0 0 3px #b5a57255,0 2px 4px #202118b3}
+.guiding .guide-target {min-width:44px;min-height:44px}
+
+.field-shell.tile-popover-open .field-side,.field-shell.tile-popover-open .field-location,
+.field-shell.tile-popover-open .field-bottom-actions,.field-shell.tile-popover-open .field-alerts{display:none}
+.selected-map-landmark{fill:none;stroke:#f2d58e;pointer-events:none}
+.selected-map-landmark polygon{fill:#f6be6021;stroke-width:2;vector-effect:non-scaling-stroke}
+.selected-map-landmark ellipse,.selected-map-landmark path{stroke-width:2;vector-effect:non-scaling-stroke}
+.field-shell.tile-popover-open .field-pin.selected .place-name{background:#2e352bed;color:#ffe5ac;outline:1px solid #f7d78a}
+.field-tile-popover{position:absolute;z-index:6;width:min(288px,76vw);box-sizing:border-box;border:1px solid #b5a079;background:linear-gradient(127deg,#29362ff7,#192520fa 80%);box-shadow:0 7px 23px #10170f87;color:#f0ebda}
+.field-tile-popover .drawer-scroll{max-height:var(--tile-space,68vh);overflow:auto;overscroll-behavior:contain;scrollbar-width:thin}
+.field-tile-popover:before{content:"";position:absolute;z-index:-1;width:9px;height:9px;background:#29352d;border:1px solid #baa77e;transform:rotate(45deg)}
+.field-tile-popover[data-edge=left]:before{left:-6px;top:39%;border-top:0;border-right:0}
+.field-tile-popover[data-edge=right]:before{right:-6px;top:39%;border-left:0;border-bottom:0}
+.field-tile-popover[data-edge=above]:before{left:48%;top:-6px;border-right:0;border-bottom:0}
+.field-tile-popover[data-edge=below]:before{left:48%;bottom:-6px;border-left:0;border-top:0}
+.field-tile-popover .tile-panel{min-width:0}
+.field-tile-popover .tile-heading{display:flex;align-items:center;gap:9px;padding:7px 9px;border-bottom:1px solid #ad9e7454;background:linear-gradient(90deg,#46503c92,#29382d50);margin:0}
+.field-tile-popover .tile-heading>div:nth-child(2){flex:1}
+.field-tile-popover .tile-heading .tile-seal{width:35px;height:35px;min-width:35px;border-color:#928a66;background:#232b24;color:#dfc791}
+.field-tile-popover .tile-heading small{font:10px/1.15 system-ui;color:#dbd1ae}
+.field-tile-popover h2{margin:0;color:#f5e8c5;font:650 21px/1.12 var(--display-font,serif);letter-spacing:.04em}
+.field-tile-popover h2 span{font:11px/1.2 system-ui;color:#cecbaf;letter-spacing:0}
+.field-tile-popover .tile-dismiss{display:grid;place-items:center;align-self:flex-start;min-width:30px;min-height:30px;padding:0;border:0;background:transparent;color:#ddd4b8}
+.tile-facts{display:grid;grid-template-columns:auto minmax(0,1fr) auto minmax(0,1.2fr);align-items:center;gap:3px 5px;padding:7px 9px;font-size:12px;line-height:1.4}
+.tile-facts>span{color:#bbc1ac;font-size:11px}.tile-facts>b{color:#f4e8ca;font-size:12px;font-weight:550}
+.tile-facts>b:nth-child(6):last-child{grid-column:span 3}
+.field-tile-popover .orders{display:flex;gap:4px;margin:0}
+.field-tile-popover .tile-quick-orders{padding:1px 8px 6px}
+.field-tile-popover .order-button{display:flex;align-items:center;justify-content:space-between;flex:1;min-width:0;min-height:36px;padding:4px 7px;background:#39453a;color:#f5e9cd;border:1px solid #87917677}
+.field-tile-popover .order-button.tile-primary{background:linear-gradient(110deg,#944e37,#793d2c);border-color:#b38452}
+.field-tile-popover .order-button strong{font-size:13px;line-height:1.15}
+.field-tile-popover .order-button small{display:block;color:#e0d3b6;font-size:9px;line-height:1.35}
+.field-tile-popover button:disabled{opacity:.63}
+.tile-report-link{float:right;position:relative;z-index:1;margin-right:7px}
+.tile-report-link button,.tile-strategies>summary{min-height:31px;padding:5px;background:transparent;border:0;color:#e2d1a8;font-size:12px}
+.tile-report-link button{display:inline-flex;align-items:center;gap:4px}
+.tile-strategies{border-top:1px solid #b1a77c3a}
+.tile-strategies>summary{cursor:pointer;padding-inline:10px}
+.tile-strategy-body{padding:2px 8px 9px;clear:both;font-size:12px}
+.tile-strategy-body .team-picker{margin:0 0 6px}.tile-strategy-body .team{padding:3px}.tile-strategy-body p{margin:6px 0}
+.tile-strategy-body .orders{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(orientation:landscape) and (max-height:440px){.field-tile-popover{width:min(245px,41vw)}.field-tile-popover .tile-heading{padding-block:4px}.tile-facts{padding-block:4px}.field-tile-popover .tile-quick-orders{padding-bottom:4px}}

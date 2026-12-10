@@ -1,0 +1,17 @@
+name: 美术与游戏内容投稿
+description: 讨论角色、模型、贴图、叙事或配乐
+body:
+  - type: textarea
+    id: work
+    attributes:
+      label: 作品与使用场景
+      description: 说明角色、地块或界面，用示意图、规格或运行画面介绍作品。
+    validations:
+      required: true
+  - type: textarea
+    id: rights
+    attributes:
+      label: 来源、署名与授权
+      description: 列出作者、可公开的来源、授权范围及署名要求。请注明是否允许修改、公开仓库存放和官方 APK 分发。涉及真人时请说明是否已有肖像使用许可，请勿上传私人凭证。
+    validations:
+      required: true

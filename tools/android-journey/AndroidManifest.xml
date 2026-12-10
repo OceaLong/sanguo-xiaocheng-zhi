@@ -1,0 +1,5 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="cn.chuanling.journeytest">
+    <uses-sdk android:minSdkVersion="26" android:targetSdkVersion="35" />
+    <application android:label="三国小城志整季验证" />
+    <instrumentation android:name=".Journey" android:targetPackage="cn.chuanling.bingzhi" />
+</manifest>

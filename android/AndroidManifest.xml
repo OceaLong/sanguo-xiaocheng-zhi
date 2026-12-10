@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="cn.chuanling.bingzhi"
+    android:versionCode="1"
+    android:versionName="1.0.0">
+    <uses-sdk android:minSdkVersion="26" android:targetSdkVersion="35" />
+    <uses-feature android:glEsVersion="0x00030000" android:required="true" />
+    <application
+        android:name=".CampaignApplication"
+        android:allowBackup="false"
+        android:enableOnBackInvokedCallback="false"
+        android:extractNativeLibs="true"
+        android:icon="@*com.godot.game:mipmap/icon"
+        android:label="三国小城志"
+        android:theme="@android:style/Theme.Material.NoActionBar"
+        android:usesCleartextTraffic="false">
+        <activity android:name="com.godot.game.GodotApp"
+            android:theme="@*com.godot.game:style/GodotAppSplashTheme"
+            android:screenOrientation="sensorLandscape"
+            android:configChanges="orientation|keyboard|keyboardHidden|navigation|screenLayout|uiMode|screenSize|smallestScreenSize|layoutDirection|density|fontScale"
+            android:windowSoftInputMode="adjustResize"
+            android:launchMode="singleTask"
+            android:exported="false" />
+        <activity-alias android:name=".GameActivity"
+            android:targetActivity="com.godot.game.GodotApp"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+        <activity android:name="org.godotengine.godot.utils.ProcessPhoenix"
+            android:process=":phoenix" android:theme="@android:style/Theme.NoDisplay" android:exported="false" />
+        <meta-data android:name="org.godotengine.library.version" android:value="4.7.2.stable" />
+        <meta-data android:name="org.godotengine.editor.version" android:value="4.7.2.stable" />
+        <meta-data android:name="org.godotengine.rendering.method" android:value="gl_compatibility" />
+    </application>
+</manifest>

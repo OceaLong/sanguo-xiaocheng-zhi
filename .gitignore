@@ -1,0 +1,49 @@
+# Dependency, editor and engine caches
+.DS_Store
+.idea/
+.vscode/
+.godot/
+.gradle/
+node_modules/
+__pycache__/
+*.py[cod]
+
+# Local configuration and signing material
+.env
+.env.*
+!.env.example
+local.properties
+export_credentials.cfg
+/android/.local-signing/
+*.jks
+*.keystore
+*.p12
+*.pfx
+*.key
+*.pem
+
+# Generated packages, captures and device-local data
+/dist/
+/android/build/
+/coverage/
+*.apk
+*.aab
+*.idsig
+*.log
+*.save
+shared_prefs/
+
+# Local working material. Keep the approved portrait and runtime textures.
+/artwork/1.1/
+/artwork/raw/
+/artwork/references/
+/docs/superpowers/
+codex-clipboard-*
+
+# Local iOS signing and Xcode outputs
+DerivedData/
+xcuserdata/
+*.mobileprovision
+*.provisionprofile
+*.xcarchive
+*.ipa

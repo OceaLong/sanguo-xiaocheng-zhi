@@ -1,0 +1,35 @@
+{
+  "name": "sanguo-xiaocheng-zhi",
+  "version": "1.0.0",
+  "description": "三国小城志 · 原生 3D 离线策略战役",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": "^22.13.0 || >=24"
+  },
+  "scripts": {
+    "test": "node --test tests/*.test.mjs",
+    "test:browser": "node --test tests/report-navigation.browser.mjs",
+    "test:native": "python3 tools/test_native.py",
+    "check": "npm run lint && npm test && npm run test:browser",
+    "build:android": "python3 android/build.py",
+    "lint": "eslint --max-warnings=0 web tools tests eslint.config.js"
+  },
+  "devDependencies": {
+    "@eslint/js": "10.0.1",
+    "ajv": "8.20.0",
+    "ajv-formats": "3.0.1",
+    "es-module-lexer": "3.0.5",
+    "eslint": "10.16.0",
+    "globals": "17.15.0",
+    "playwright": "1.62.0"
+  },
+  "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/OceaLong/sanguo-xiaocheng-zhi.git"
+  },
+  "bugs": {
+    "url": "https://github.com/OceaLong/sanguo-xiaocheng-zhi/issues"
+  }
+}

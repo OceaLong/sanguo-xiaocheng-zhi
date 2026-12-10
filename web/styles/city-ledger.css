@@ -1,0 +1,75 @@
+.city-title{margin-bottom:8px}
+.city-page-tabs {display:flex; gap:4px; align-items:center; margin:0 0 10px; border-bottom:1px solid var(--line)}
+.city-page-tabs button {min-width:66px; min-height:36px; padding:5px 12px; background:transparent; color:var(--muted); border:0; border-bottom:2px solid transparent; font-weight:650}
+.city-page-tabs button[aria-pressed=true] {color:#bce9f1; border-color:#a9d5e4; background:#97bbcc10}
+.city-columns {display:grid; grid-template-columns:minmax(0,1.1fr) minmax(0,1fr); gap:10px}
+.city-columns .panel h2 {margin:0 0 8px; font-size:17px}.city-columns .panel h2 small {font:500 11px var(--ui-font); color:var(--muted)}
+.city-branch {display:flex; gap:6px; align-items:center; margin:9px 0}
+.city-building-name {min-width:80px; display:flex; align-items:center; gap:5px; font-size:13px; color:#e5ebed}
+.city-building-name svg {color:#adcbd7}
+.tier-track {flex:1; display:flex; justify-content:space-between; gap:4px; background:linear-gradient(var(--line),var(--line)) center/100% 1px no-repeat}
+.tier-track button {position:relative; color:#bdc8cf; width:clamp(27px,4.1vw,43px); min-height:31px; border-radius:2px; background:#25313b; border:1px solid #61707a; font-weight:650; font-variant-numeric:tabular-nums}
+.tier-track .built {background:#35564d; color:#d7eddf; border-color:#698678}
+.tier-track .running {border-color:#dbba7b; color:#f1ddae}
+.tier-track button[aria-pressed=true] {outline:2px solid #abd6e5; outline-offset:-2px; color:white}
+.city-work {display:flex; align-items:center; gap:6px; font-size:12px; color:var(--muted); margin:10px 0 0; padding-top:6px; border-top:1px solid var(--line)}
+.city-effect {display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:5px}
+.city-effect>div {display:flex; flex-direction:column; background:var(--raised); border:1px solid #71848e3b; border-radius:2px; padding:4px 8px}
+.city-effect small {font-size:10px; color:var(--muted)} .city-effect b{font-size:14px}
+.city-effect b i {font-size:11px; font-weight:500; font-style:normal; color:var(--muted)}
+.city-conditions {display:flex; flex-wrap:wrap; gap:6px; padding:6px 0; font-size:12px}.city-conditions .met {color:#b6d4b8}.city-conditions .unmet {color:#edb592}
+.build-bill {font-size:12px; margin:3px 0 8px; font-variant-numeric:tabular-nums}.build-detail .btn {min-height:34px; width:100%}
+.city-economy {overflow:auto}.city-economy table {width:100%; border-collapse:collapse; text-align:left; font-size:13px; font-variant-numeric:tabular-nums}
+.city-economy th,.city-economy td {padding:9px 5px; vertical-align:middle; border-bottom:1px solid var(--line)}
+.city-economy thead th,.city-economy p {font-size:11px; color:var(--muted)}.city-economy p {margin:7px 2px 0}.city-economy th svg {vertical-align:middle; color:#b3cbd4}
+.city-filters {display:flex; gap:9px; flex-wrap:wrap; align-items:end}
+.city-filters label {display:grid; gap:2px; font-size:11px; color:var(--muted)}
+.city-filters select {color:var(--ink); border:1px solid var(--line); background:var(--raised); border-radius:2px; padding:4px 7px; min-height:32px; min-width:76px; font-size:12px}
+.city-list-count {font-size:11px; color:var(--muted); margin:8px 0 2px}
+.held-land {display:grid; grid-template-columns:minmax(90px,1.15fr) 1fr .5fr .7fr; gap:6px; align-items:center; width:100%; min-height:38px; padding:6px 3px; text-align:left; border:0; border-top:1px solid var(--line); background:transparent; color:var(--ink); font-size:12px}
+.held-land small {display:block; color:var(--muted); font-size:10px}.land-coordinates {text-align:right; color:#abd7e1}
+@media(max-width:690px){
+ .city-columns {gap:6px}.city-columns .panel {padding:8px}.city-branch {gap:3px}.city-building-name {min-width:64px; gap:3px; font-size:12px}
+ .city-building-name svg {width:13px}.tier-track {gap:2px}.tier-track button {min-width:23px; width:27px}
+}
+@media(max-width:520px){.city-columns {grid-template-columns:1fr}.city-filters {gap:4px}.city-filters select {min-width:65px}.city-economy th,.city-economy td{padding:5px 3px;font-size:10px}}
+@media(orientation:landscape) and (min-width:521px) and (max-height:440px) {
+ .city-ledger-head {display:flex;align-items:center;gap:14px;margin-bottom:6px}
+ .city-ledger-head .city-title {margin:0}.city-title .eyebrow {font-size:10px;line-height:1.1}
+ .city-title h1 {font-size:18px;line-height:1.2}.city-page-tabs {flex:1;margin:0}.city-page-tabs button {min-height:34px}
+ .city-columns .panel {padding:7px}.city-columns .panel h2 {font-size:15px;line-height:1.2;margin-bottom:5px}
+ .city-branch {margin:5px 0}.city-work {margin-top:3px;padding-top:3px}.city-effect {gap:3px}
+ .city-effect>div {padding:2px 6px}.city-conditions {padding:3px 0}.build-bill {margin:2px 0 4px}.build-detail .btn {min-height:30px;padding:3px 6px}
+}
+@media(orientation:landscape) and (min-width:521px) and (max-height:350px) {
+ .city-effect {grid-template-columns:repeat(auto-fit,minmax(56px,1fr))}
+ .city-effect>div {padding:3px 4px}.city-effect b {font-size:12px;line-height:1.25}
+ .city-effect b i {display:block;font-size:10px}
+}
+
+.city-site {display:block; flex:none; aspect-ratio:15/11; background-image:url('../art/city-sites.webp'); background-size:300% 100%; background-position:var(--site-pos) center; background-repeat:no-repeat; pointer-events:none}
+.site-farm {--site-pos:0%}.site-works {--site-pos:50%}.site-barracks {--site-pos:100%}
+.city-building-name {min-width:100px; cursor:pointer}
+.city-building-name .city-site {width:48px}
+.selected-building {display:grid; grid-template-columns:minmax(0,.94fr) minmax(0,1.3fr); gap:8px; align-items:center; margin-bottom:5px}
+.city-model-card {min-width:0; display:grid; justify-items:center; align-content:center; background:radial-gradient(ellipse at 50% 75%,#51605e6b,transparent 75%)}
+.city-model-card .city-site {width:min(100%,189px)}
+.city-columns .city-model-card h2 {justify-self:start; margin-bottom:0}
+@media(max-width:690px) {
+  .city-building-name {min-width:76px; gap:2px}
+  .city-building-name .city-site {width:39px}
+  .selected-building {gap:4px}
+}
+@media(orientation:landscape) and (max-height:440px) {
+  .city-building-name .city-site {width:42px}
+  .city-columns .city-model-card h2 {margin-bottom:0}
+}
+@media(orientation:landscape) and (max-height:350px) {
+  .city-building-name .city-site {width:34px}
+  .selected-building {grid-template-columns:minmax(0,.76fr) minmax(0,1.65fr);gap:4px}
+}
+@media(orientation:landscape) and (min-width:521px) and (max-height:350px) {
+  .build-order {display:flex; align-items:center; justify-content:space-between; gap:5px}
+  .build-order .btn {width:auto; min-width:95px; flex:1}
+  .build-order .build-bill {margin:0; max-width:51%; font-size:11px}
+}

@@ -1,0 +1,387 @@
+/* Army cards and recruitment share the same officer identity and cropped portrait. */
+.muster-view {display:grid; gap:15px; min-width:0}
+.muster-view h2,.muster-view h3,.muster-view h4,.muster-view p {margin:0}
+.muster-view .muster-section {display:grid; gap:15px; min-width:0; padding:clamp(14px,2.3vw,24px)}
+.muster-head,.muster-toolbar,.muster-stats {display:flex; align-items:center; gap:12px; flex-wrap:wrap}
+.muster-head {justify-content:space-between}
+.muster-toolbar {gap:7px}
+.muster-stats {font-size:13px}
+.muster-grid {display:grid; gap:10px; grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr))}
+.muster-officer,.muster-manual {
+  display:grid; align-content:start; gap:10px; padding:15px; min-width:0;
+  border:1px solid var(--line); background:#28353e; border-radius:3px;
+}
+.muster-line {display:flex; align-items:center; gap:10px; min-width:0}
+.muster-identity {display:grid; gap:3px}
+.muster-name {font-size:23px; line-height:1.22; font-weight:650; letter-spacing:.035em}
+.muster-info,.muster-help {font-size:13px; line-height:1.65}
+.muster-help {color:var(--muted)}
+.muster-label {font-size:12px; color:#b9cbd4; font-weight:600; letter-spacing:.035em}
+.muster-select {display:flex; flex-wrap:wrap; align-items:center; gap:5px 9px; font-size:13px}
+.muster-view select {
+  padding:5px 7px; min-width:0; max-width:100%; min-height:36px; font:inherit; border-radius:3px;
+  border:1px solid #647580; background-color:#2a3943; color:var(--ink);
+}
+.muster-select select,.muster-line select {flex:1}
+.muster-seal {
+  display:inline-grid; flex:0 0 auto; place-content:center; height:42px; width:39px; line-height:1;
+  font-size:24px; font-weight:700; border:1px solid #778992; border-radius:3px; color:#bdcfd6; background-color:#283741;
+}
+.muster-seal[data-officer] {
+  width:58px; height:58px; color:transparent; background-image:var(--portrait); background-size:var(--atlas-size);
+  background-position:var(--portrait-position); background-repeat:no-repeat;
+}
+.muster-results {display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,118px),1fr)); gap:7px}
+.muster-result {padding:10px; display:grid; gap:5px; align-content:start; background:#28353e; border:1px solid var(--line); border-top:3px solid #8e9ea4; border-radius:3px}
+.muster-result.stars-1 {border-top-color:#929b9e}
+.muster-result.stars-2 {border-top-color:#91b39e}
+.muster-result.stars-3 {border-top-color:#85b3cf}
+.muster-result.stars-4 {border-top-color:#b3a4c8}
+.muster-result.stars-5 {border-top-color:#cfaa78}
+.muster-result strong {font-size:19px}
+.muster-result small {font-size:11px}
+.muster-record {display:flex; align-items:baseline; flex-wrap:wrap; gap:6px 11px; padding:8px 0; border-top:1px solid var(--line); font-size:13px}
+.muster-record code {font-size:11px; overflow-wrap:anywhere}
+.muster-view .btn[aria-pressed=true] {border-color:#a0c4d0; background:#334953; font-weight:650}
+.muster-tiles {display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,175px),1fr)); gap:9px}
+.muster-tiles>div,.muster-detail {display:grid; gap:4px; padding:11px 14px; border-left:2px solid #7295a2; background:#293944}
+.muster-tiles b {font-size:16px}
+.muster-detail {gap:7px}
+@media (max-width:550px) {
+  .muster-results {grid-template-columns:repeat(auto-fit,minmax(86px,1fr))}
+}
+@media (max-height:470px) and (orientation:landscape) {
+  .muster-view {gap:10px} .muster-view .muster-section {padding:12px; gap:11px}
+  .muster-name {font-size:19px}
+}
+
+[data-officer] {--atlas-size:500% 300%}
+[data-officer="caocao"],[data-officer="zhangliao"],[data-officer="dengai"],[data-officer="xunyu"],[data-officer="yujin"],[data-officer="caohong"],[data-officer="simayi"],[data-officer="xiahoudun"],[data-officer="guojia"],[data-officer="zhanghe"],[data-officer="xuhuang"],[data-officer="caoren"],[data-officer="zhenshi"],[data-officer="yuejin"],[data-officer="lidian"] {--portrait:url("../art/portraits-wei.webp")}
+[data-officer="caocao"] {--portrait-position:0% 0%}
+[data-officer="zhangliao"] {--portrait-position:25% 0%}
+[data-officer="dengai"] {--portrait-position:50% 0%}
+[data-officer="xunyu"] {--portrait-position:75% 0%}
+[data-officer="yujin"] {--portrait-position:100% 0%}
+[data-officer="caohong"] {--portrait-position:0% 50%}
+[data-officer="simayi"] {--portrait-position:25% 50%}
+[data-officer="xiahoudun"] {--portrait-position:50% 50%}
+[data-officer="guojia"] {--portrait-position:75% 50%}
+[data-officer="zhanghe"] {--portrait-position:100% 50%}
+[data-officer="xuhuang"] {--portrait-position:0% 100%}
+[data-officer="caoren"] {--portrait-position:25% 100%}
+[data-officer="zhenshi"] {--portrait-position:50% 100%}
+[data-officer="yuejin"] {--portrait-position:75% 100%}
+[data-officer="lidian"] {--portrait-position:100% 100%}
+[data-officer="zhaoyun"],[data-officer="fazheng"],[data-officer="liaohua"],[data-officer="zhugeliang"],[data-officer="guanyu"],[data-officer="huangyueying"],[data-officer="zhoucang"],[data-officer="jianyong"],[data-officer="liubei"],[data-officer="zhangfei"],[data-officer="machao"],[data-officer="huangzhong"],[data-officer="jiangwei"],[data-officer="wangping"],[data-officer="maliang"] {--portrait:url("../art/portraits-shu.webp")}
+[data-officer="zhaoyun"] {--portrait-position:0% 0%}
+[data-officer="fazheng"] {--portrait-position:25% 0%}
+[data-officer="liaohua"] {--portrait-position:50% 0%}
+[data-officer="zhugeliang"] {--portrait-position:75% 0%}
+[data-officer="guanyu"] {--portrait-position:100% 0%}
+[data-officer="huangyueying"] {--portrait-position:0% 50%}
+[data-officer="zhoucang"] {--portrait-position:25% 50%}
+[data-officer="jianyong"] {--portrait-position:50% 50%}
+[data-officer="liubei"] {--portrait-position:75% 50%}
+[data-officer="zhangfei"] {--portrait-position:100% 50%}
+[data-officer="machao"] {--portrait-position:0% 100%}
+[data-officer="huangzhong"] {--portrait-position:25% 100%}
+[data-officer="jiangwei"] {--portrait-position:50% 100%}
+[data-officer="wangping"] {--portrait-position:75% 100%}
+[data-officer="maliang"] {--portrait-position:100% 100%}
+[data-officer="huanggai"],[data-officer="lusu"],[data-officer="lingtong"],[data-officer="zhouyu"],[data-officer="sunshangxiang"],[data-officer="chengpu"],[data-officer="dongxi"],[data-officer="sunquan"],[data-officer="luxun"],[data-officer="lvmeng"],[data-officer="ganning"],[data-officer="taishici"],[data-officer="zhuran"],[data-officer="bulianshi"],[data-officer="handang"] {--portrait:url("../art/portraits-wu.webp")}
+[data-officer="huanggai"] {--portrait-position:0% 0%}
+[data-officer="lusu"] {--portrait-position:25% 0%}
+[data-officer="lingtong"] {--portrait-position:50% 0%}
+[data-officer="zhouyu"] {--portrait-position:75% 0%}
+[data-officer="sunshangxiang"] {--portrait-position:100% 0%}
+[data-officer="chengpu"] {--portrait-position:0% 50%}
+[data-officer="dongxi"] {--portrait-position:25% 50%}
+[data-officer="sunquan"] {--portrait-position:50% 50%}
+[data-officer="luxun"] {--portrait-position:75% 50%}
+[data-officer="lvmeng"] {--portrait-position:100% 50%}
+[data-officer="ganning"] {--portrait-position:0% 100%}
+[data-officer="taishici"] {--portrait-position:25% 100%}
+[data-officer="zhuran"] {--portrait-position:50% 100%}
+[data-officer="bulianshi"] {--portrait-position:75% 100%}
+[data-officer="handang"] {--portrait-position:100% 100%}
+[data-officer="liuhong"],[data-officer="liuxie"],[data-officer="hejin"],[data-officer="huangfusong"],[data-officer="zhujun"],[data-officer="luzhi"],[data-officer="wangyun"],[data-officer="xunshuang"],[data-officer="caiyong"],[data-officer="yangbiao"],[data-officer="liuyu"],[data-officer="fushou"],[data-officer="tangji"],[data-officer="wufu"],[data-officer="zhumu"] {--portrait:url("../art/portraits-han.webp")}
+[data-officer="liuhong"] {--portrait-position:0% 0%}
+[data-officer="liuxie"] {--portrait-position:25% 0%}
+[data-officer="hejin"] {--portrait-position:50% 0%}
+[data-officer="huangfusong"] {--portrait-position:75% 0%}
+[data-officer="zhujun"] {--portrait-position:100% 0%}
+[data-officer="luzhi"] {--portrait-position:0% 50%}
+[data-officer="wangyun"] {--portrait-position:25% 50%}
+[data-officer="xunshuang"] {--portrait-position:50% 50%}
+[data-officer="caiyong"] {--portrait-position:75% 50%}
+[data-officer="yangbiao"] {--portrait-position:100% 50%}
+[data-officer="liuyu"] {--portrait-position:0% 100%}
+[data-officer="fushou"] {--portrait-position:25% 100%}
+[data-officer="tangji"] {--portrait-position:50% 100%}
+[data-officer="wufu"] {--portrait-position:75% 100%}
+[data-officer="zhumu"] {--portrait-position:100% 100%}
+[data-officer="lvbu"],[data-officer="yuanshao"],[data-officer="dongzhuo"],[data-officer="zhangjiao"],[data-officer="jiaxu"],[data-officer="gongsunzan"],[data-officer="huatuo"],[data-officer="caiyan"],[data-officer="tianfeng"],[data-officer="zhangren"],[data-officer="gaoshun"],[data-officer="chengong"],[data-officer="zhangxiu"],[data-officer="hansui"],[data-officer="kongrong"] {--portrait:url("../art/portraits-qun.webp")}
+[data-officer="lvbu"] {--portrait-position:0% 0%}
+[data-officer="yuanshao"] {--portrait-position:25% 0%}
+[data-officer="dongzhuo"] {--portrait-position:50% 0%}
+[data-officer="zhangjiao"] {--portrait-position:75% 0%}
+[data-officer="jiaxu"] {--portrait-position:100% 0%}
+[data-officer="gongsunzan"] {--portrait-position:0% 50%}
+[data-officer="huatuo"] {--portrait-position:25% 50%}
+[data-officer="caiyan"] {--portrait-position:50% 50%}
+[data-officer="tianfeng"] {--portrait-position:75% 50%}
+[data-officer="zhangren"] {--portrait-position:100% 50%}
+[data-officer="gaoshun"] {--portrait-position:0% 100%}
+[data-officer="chengong"] {--portrait-position:25% 100%}
+[data-officer="zhangxiu"] {--portrait-position:50% 100%}
+[data-officer="hansui"] {--portrait-position:75% 100%}
+[data-officer="kongrong"] {--portrait-position:100% 100%}
+
+.muster-sections,.formation-top,.formation-strength,.formation-controls,.division-id,.division-stats,.dossier-level {
+  display:flex; align-items:center; gap:12px;
+}
+.muster-view .muster-sections {justify-content:space-between; flex-wrap:wrap; padding:8px 13px; gap:4px 12px}
+.muster-sections h2 {font-size:19px; letter-spacing:.12em}
+.muster-sections .muster-teams,.formation-top .muster-teams {flex-wrap:nowrap}
+.muster-view .formation-sheet,.muster-view .dossier,.muster-view .formation-overview {display:grid; gap:13px; align-content:start; padding:clamp(10px,1.8vw,24px)}
+.muster-view .formation-sheet {
+  background-color:#1b282f;
+  background-image:linear-gradient(112deg,#15212bea,#213039e8 62%,#15212ae8),url('../art/chuanling-valley.webp');
+  background-position:center; background-size:cover;
+}
+.formation-top {justify-content:space-between}
+.division-cards {display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:clamp(5px,1.3vw,16px)}
+.division-unit {position:relative; min-width:0}
+.division-card {
+  position:relative; isolation:isolate; display:block; width:100%; height:clamp(145px,34vh,295px); overflow:hidden;
+  padding:0; background:#2a373c; color:#fff; text-align:start; border:1px solid #77888d; border-radius:3px;
+}
+.officer-portrait {position:absolute; inset:0; width:100%; height:100%; display:block; object-fit:cover; object-position:50% 8%; pointer-events:none}
+.division-card::after {content:""; position:absolute; inset:0; pointer-events:none; background:linear-gradient(180deg,#0d171c14,transparent 23%,transparent 51%,#101a2085 73%,#101a20f2 100%)}
+.division-ribbon,.division-caption {z-index:1; position:absolute}
+.division-ribbon,.division-life {color:white; background:#16232ada; font-weight:600; font-size:12px; border:1px solid #c5d6db72; border-radius:2px}
+.division-ribbon {top:8px; left:8px; padding:2px 6px; letter-spacing:.04em}
+.division-life {position:absolute; z-index:2; top:2px; right:2px; min-width:46px; min-height:42px; border:5px solid transparent; background-clip:padding-box}
+.division-caption {bottom:8px; left:8px; right:8px; color:#f8fbfc; line-height:1.23; text-shadow:0 1px 3px #111c24}
+.division-id {gap:6px}
+.division-id b {font-size:clamp(19px,2.8vw,34px); letter-spacing:.04em}
+.officer-stars {color:#f4ca83; font-size:clamp(10px,1.1vw,15px); white-space:nowrap; letter-spacing:1px}
+.division-stats {margin-top:3px; font-size:clamp(11px,1.4vw,16px); gap:5px; justify-content:space-between; font-variant-numeric:tabular-nums}
+.division-stats strong {color:#dcf2fc; white-space:nowrap}
+.division-card.vacant {display:grid; place-content:center; text-align:center; gap:3px; color:#c8dae4; border-style:dashed}
+.division-card.vacant::after {content:none}
+.formation-strength {gap:5px clamp(8px,3vw,30px); flex-wrap:wrap; font-size:13px; font-variant-numeric:tabular-nums}
+.formation-strength span {color:#c0ccd1}
+.formation-strength b {color:#e6eff3}
+.formation-strength>b {margin-left:auto; color:#b8d8dc}
+.formation-controls {flex-wrap:wrap; padding-top:9px; border-top:1px solid var(--line)}
+.formation-controls .muster-select {flex:1; min-width:100px}
+.formation-editor {display:grid; gap:9px}
+.formation-editor[hidden] {display:none}
+.formation-table {width:100%; border-collapse:collapse; font-size:13px; font-variant-numeric:tabular-nums}
+.formation-table td,.formation-table th {text-align:left; border-bottom:1px solid #455660; padding:8px}
+.formation-table thead th {background:#2a3b46; color:#c3d6df; font-size:12px}
+.formation-table th small {display:block; color:#b7c7d1; font-weight:400; font-size:11px}
+.formation-effects {display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px}
+.formation-effects>div {border-left:2px solid #84aab5; padding:6px 9px; background:#293841; font-size:13px}
+.formation-effects p {margin-top:4px; color:var(--muted)}
+.dossier-hero,.life-layout {display:grid; grid-template-columns:minmax(100px,33%) minmax(0,1fr); align-items:start; gap:clamp(12px,2vw,25px)}
+.dossier-cover,.life-portrait {position:relative; overflow:hidden; width:100%; aspect-ratio:1; background-color:#32424b; border:1px solid #768a93; border-radius:3px}
+.dossier-cover {aspect-ratio:4 / 3}
+
+.dossier-cover>span:last-child {position:absolute; bottom:7px; left:7px; background:#263641e8; border:1px solid #86a0aa; padding:2px 8px; font-weight:700}
+.dossier-copy {align-self:center; min-width:0}
+.dossier-copy h2 {font-size:clamp(25px,4vw,44px); margin:2px 0 8px; display:flex; gap:10px; align-items:center}
+.dossier-level {font-size:12px; justify-content:space-between; max-width:430px; color:#c7d8e1}
+.dossier-copy progress {width:min(100%,430px); height:5px; display:block; margin:3px 0 9px; border:0; border-radius:2px; overflow:hidden; appearance:none; background:#364955}
+.dossier-copy progress::-webkit-progress-bar {background:#364955}
+.dossier-copy progress::-webkit-progress-value {background:#9fcfda}
+.dossier-skills p {font-size:13px; margin:3px 0; line-height:1.5}
+.dossier-skills small {font-size:11px; color:#b4cad3; margin-right:7px}
+.dossier-sources,.dossier-loadout {border-top:1px solid #42535d; padding-top:6px}
+.dossier-sources summary {cursor:pointer; padding:9px 0; font-weight:650}
+.dossier-sources .muster-help,.dossier-loadout h3 {margin:7px 0}
+@media (orientation:landscape) and (max-height:480px) {
+  .muster-view {gap:5px}
+  .muster-view .muster-sections {padding:2px 8px}
+  .muster-sections h2 {font-size:16px}
+  .muster-sections .btn,.formation-top .btn {min-height:32px; padding:4px 9px}
+  .muster-view .formation-sheet,.muster-view .dossier,.muster-view .formation-overview {padding:7px 9px; gap:6px}
+  .division-card {height:clamp(109px,36vh,165px)}
+  .formation-controls {padding-top:4px}
+  .dossier-hero,.life-layout {grid-template-columns:minmax(130px,31%) minmax(0,1fr)}
+}
+@media (orientation:landscape) and (max-height:350px) {
+  .muster-sections .btn,.formation-top .btn {min-height:28px}
+  .division-card {height:108px}
+  .division-caption {bottom:5px}
+  .division-ribbon {top:5px; left:6px}
+  .dossier-copy h2 {margin:0 0 3px; font-size:24px}
+}
+@media (max-width:525px) {
+  .muster-sections h2 {font-size:14px}
+  .muster-sections .muster-toolbar,.formation-top .muster-toolbar {gap:3px}
+  .muster-sections .btn,.formation-top .btn {font-size:11px; padding:4px}
+  .muster-view .formation-sheet,.muster-view .dossier,.muster-view .formation-overview {padding:7px; gap:8px}
+  .division-caption {left:3px; right:3px; bottom:4px}
+  .division-ribbon {left:3px; top:4px; font-size:10px; padding:1px 3px}
+  .division-life {top:0; right:0; min-width:31px; min-height:31px; font-size:10px; border-width:2px}
+  .division-card {height:clamp(104px,27vw,133px)}
+  .division-id,.division-stats {display:block}
+  .division-id b {font-size:16px}
+  .officer-stars {font-size:9px; letter-spacing:0}
+  .division-stats {font-size:10px}
+  .division-stats strong {display:block}
+  .dossier-hero,.life-layout {grid-template-columns:minmax(83px,30%) minmax(0,1fr); gap:8px}
+  .formation-table th,.formation-table td {padding:4px; font-size:11px}
+}
+.muster-view .roll-board,.muster-view .roll-rules {display:grid; gap:12px; padding:clamp(10px,1.7vw,22px)}
+.roll-board .muster-head>b,.roll-rules .muster-head>b {font-size:13px; color:#cce4e9}
+.roll-choices,.roll-rates {display:grid; gap:8px; grid-template-columns:repeat(3,minmax(0,1fr))}
+.roll-pool {position:relative; isolation:isolate; padding:0; text-align:left; height:clamp(100px,23vh,205px); overflow:hidden; background:#2a3942; border:1px solid #546974; border-radius:3px}
+.roll-pool[aria-pressed=true] {border-color:#b6dfe8; box-shadow:inset 0 -3px #a8d6dc}
+.roll-featured {position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:50% 13%}
+.roll-pool::after {content:""; position:absolute; inset:0; background:linear-gradient(90deg,#1a2c36 3%,#1c2d36d9 35%,#1b2d360a 81%)}
+.roll-pool[aria-pressed=true]::after {box-shadow:inset 0 -3px #a8d6dc}
+.roll-pool-copy {position:absolute; z-index:1; left:clamp(6px,1.4vw,18px); bottom:clamp(9px,1.8vw,22px); color:#f6f9fa; text-shadow:0 1px 3px #132028}
+.roll-pool-copy b,.roll-pool-copy small,.roll-member small {display:block}
+.roll-pool-copy b {font-size:clamp(16px,2.4vw,30px); letter-spacing:.06em}
+.roll-pool-copy small {color:#d3e2e9; font-size:clamp(9px,1.3vw,14px); margin-top:2px}
+.roll-order {display:flex; justify-content:space-between; flex-wrap:wrap; align-items:center; gap:5px}
+.roll-rates {grid-template-columns:repeat(5,minmax(0,1fr)); gap:1px; background:#4c5c66}
+.roll-rates>span {display:grid; padding:6px 12px; gap:2px; background:#2b3b45}
+.roll-rates small,.roll-member small {font-size:11px; color:#c0cfd6}
+.roll-library {display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,146px),1fr)); gap:6px}
+.roll-member {display:flex; align-items:center; gap:8px; padding:5px; background:#293943; border:1px solid #425761}
+.roll-member .muster-seal[data-officer] {width:40px; height:40px}
+@media (orientation:landscape) and (max-height:480px) {
+  .muster-view .roll-board,.muster-view .roll-rules {padding:7px 9px; gap:6px}
+  .roll-board h2 {font-size:18px}
+  .roll-pool {height:clamp(72px,21vh,94px)}
+}
+@media (max-width:525px) {
+  .roll-choices {gap:4px}
+  .roll-pool {height:85px}
+  .roll-pool-copy {left:4px; bottom:5px}
+  .roll-pool-copy b {font-size:15px}
+  .roll-library {grid-template-columns:repeat(2,minmax(0,1fr))}
+  .roll-rates>span {padding:5px}
+  .roll-board .btn {font-size:12px; padding-inline:6px}
+}
+@media (max-width:525px) {
+  .formation-top {flex-wrap:wrap; gap:4px}
+  .formation-top>.muster-toolbar {gap:3px}
+}
+
+.skill-condition summary {cursor:pointer; color:#daedf2; text-decoration:underline dotted #8faeb6; text-underline-offset:4px; padding:6px 0}
+.skill-condition small,.skill-condition p {display:block; max-width:19em; font-size:12px; line-height:1.45; margin:4px 0; color:var(--muted)}
+
+.manual-find,.manual-library,.store-stock,.manual-data,.manual-equip,.store-copy {display:grid; gap:8px}
+.manual-find {grid-template-columns:minmax(0,1fr) auto; max-width:650px}
+.manual-find input {min-width:0; background:#15242c; color:var(--ink); border:1px solid #627580; border-radius:3px; padding:8px 11px; font:inherit}
+.manual-library {grid-template-columns:repeat(auto-fit,minmax(min(100%,228px),1fr))}
+.manual-row {display:flex; gap:7px; align-items:start; justify-content:space-between; background:#2a3942; border:1px solid #4a606c; text-align:start; border-radius:3px; padding:9px 10px; min-width:0}
+.manual-row strong,.manual-row small,.manual-row span span,.store-copy small {display:block}
+.manual-row strong {font-size:17px}
+.manual-row small,.store-copy small {font-size:11px; color:#b4c9d2}
+.manual-row span span {font-size:12px; color:#c5d1d6; margin-top:3px}
+.manual-row>b {font-size:11px; color:#d3e9eb; white-space:nowrap; border-left:1px solid #5c717a; padding-left:6px}
+.manual-data {margin:0; gap:0}
+.manual-data>div {display:grid; grid-template-columns:5em minmax(0,1fr); gap:10px; padding:7px 0; border-top:1px solid #415460}
+.manual-data dt,.store-row span {color:#bdcdd5}
+.manual-data dd {margin:0}
+.manual-equip {padding:9px; background:#2a3942}
+.store-stock {grid-template-columns:repeat(5,minmax(0,1fr))}
+.store-row {display:grid; gap:4px; align-content:start; padding:9px; background:#293a44; border:1px solid #455a67; border-radius:3px}
+.store-bin-top {display:flex; gap:5px; align-items:center; justify-content:space-between; color:#d3e7ec}
+.store-bin-top b {font-size:18px}
+.store-row .btn {margin-top:auto}
+.store-row b {font-variant-numeric:tabular-nums}
+.store-row span,.store-copy .muster-select {font-size:13px}
+.store-copy {padding:10px; background:#283842; border:1px solid #475c67}
+@media (max-width:525px) {
+  .muster-sections .muster-teams {flex-wrap:wrap}
+  .store-stock {grid-template-columns:repeat(2,minmax(0,1fr))}.store-row {gap:3px;font-size:13px}
+  .store-row .btn {padding-inline:3px; font-size:12px}
+}
+
+/* Full-height, horizontally browsable character paintings. */
+.muster-view .officer-gallery {
+  position:fixed; z-index:9; inset:0 0 calc(55px + env(safe-area-inset-bottom,0px)); display:flex; flex-direction:column;
+  gap:clamp(6px,1.3vh,13px); box-sizing:border-box; padding:max(9px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) 9px max(16px,env(safe-area-inset-left));
+  color:#f5f1e3; background:radial-gradient(ellipse at 68% 100%,#334345 0%,transparent 65%),linear-gradient(110deg,#17282d,#132022 65%,#262c2d);
+}
+.gallery-bar,.gallery-scope,.gallery-tools,.gallery-factions,.gallery-search,.gallery-name,.gallery-command {display:flex; align-items:center}
+.gallery-bar {gap:12px; padding-bottom:6px; border-bottom:1px solid #9c93704f}
+.gallery-bar h2 {font:650 clamp(18px,2.9vw,29px)/1.2 var(--ui-font); color:#f6efde; letter-spacing:.07em; white-space:nowrap}
+.gallery-scope,.gallery-factions {gap:3px}
+.gallery-search {display:flex; gap:3px; margin-left:auto; min-width:0}
+.gallery-search input {box-sizing:border-box; max-width:100%; width:clamp(96px,19vw,230px); min-height:35px; padding:4px 9px; border:1px solid #71817d; border-radius:3px; background:#152226; color:#f6f0df; font:inherit}
+.officer-gallery .btn,.officer-gallery .gallery-filters summary,.painting-room .btn {display:inline-grid; place-items:center; min-height:35px; padding:4px 11px; border:1px solid #7585829e; border-radius:2px; background:#26363a; color:#edeee5; font:550 13px/1.2 var(--ui-font); cursor:pointer; white-space:nowrap}
+.officer-gallery .btn[aria-pressed=true],.painting-room .btn[aria-pressed=true] {background:#34464a; color:#ffe4ac; border-color:#c6ae7c}
+.officer-gallery .gallery-return {background:transparent; border-color:#627471}
+.gallery-tools {gap:8px; position:relative; z-index:2}
+.gallery-factions .btn {min-width:38px}
+.gallery-count {margin-left:auto; color:#d6d3bc; font-variant-numeric:tabular-nums}
+.gallery-filters {position:relative}
+.gallery-filters summary {list-style:none}
+.gallery-filters summary::-webkit-details-marker {display:none}
+.gallery-filters>div {position:absolute; top:calc(100% + 4px); right:0; min-width:200px; padding:12px; border:1px solid #819189; background:#233337; box-shadow:0 8px 18px #1118; display:grid; gap:8px}
+.gallery-filters>div label {justify-content:space-between}
+.officer-gallery .muster-library {display:grid; flex:1 1 0; align-items:stretch; grid-template-columns:none; grid-template-rows:minmax(0,1fr); grid-auto-flow:column; grid-auto-columns:clamp(122px,calc((100vh - 169px)*.68),280px); justify-content:start; gap:clamp(6px,1.1vw,14px); min-height:0; width:100%; overflow:auto hidden; padding:3px 0 6px; scroll-snap-type:x proximity; scrollbar-color:#afa17f #334245; scrollbar-width:thin; overscroll-behavior-x:contain}
+.officer-gallery .muster-entry {scroll-snap-align:start; position:relative; isolation:isolate; display:block; overflow:hidden; padding:0; width:100%; height:100%; min-height:0; text-align:left; border:1px solid #a69b7d; border-radius:2px; background:#273536; color:#fff7e6; cursor:pointer}
+.officer-gallery .muster-entry::after {content:""; position:absolute; inset:0; pointer-events:none; box-shadow:inset 0 0 0 2px #2a2a2599; background:linear-gradient(to bottom,#0e181a22,transparent 22%,transparent 55%,#0e1a1dbf 82%,#0d191dfc)}
+.gallery-painting {position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:50% 21%}
+.gallery-rank,.gallery-level {position:absolute; z-index:1; top:5px; border:1px solid #ae9b74ad; background:#162328c9; padding:2px 5px; color:#ebdfbd; font:600 12px/1.2 var(--ui-font)}
+.gallery-rank {left:5px}
+.muster-entry[data-faction="魏"] .gallery-rank {background:#2a405be8}
+.muster-entry[data-faction="蜀"] .gallery-rank {background:#2d4d3be8}
+.muster-entry[data-faction="吴"] .gallery-rank {background:#693b35e8}
+.muster-entry[data-faction="汉"] .gallery-rank {background:#51425be8}
+.muster-entry[data-faction="群"] .gallery-rank {background:#5f4f35e8}
+.gallery-level {right:5px; border:0; color:#fff; font-size:11px}
+.gallery-caption {position:absolute; z-index:1; bottom:0; left:0; right:0; padding:6px 7px; line-height:1.2}
+.gallery-name {justify-content:space-between; align-items:baseline; gap:2px}
+.gallery-name strong {font-size:clamp(16px,2.2vw,24px); font-weight:750; white-space:nowrap}
+.gallery-name i {color:#edbc6a; font:600 clamp(8px,.95vw,12px)/1 var(--ui-font); white-space:nowrap}
+.gallery-command {justify-content:space-between; gap:2px; margin-top:3px; color:#e2e8df; font:500 clamp(9px,1.2vw,13px)/1.4 var(--ui-font); white-space:nowrap}
+.gallery-command b {font-weight:600; color:#f9e9bc}
+.gallery-empty {flex:1; display:grid; place-content:center; justify-items:center; gap:12px; color:#e2ddcf}
+.painting-room {position:fixed; z-index:24; inset:0; isolation:isolate; overflow:hidden; display:grid; grid-template-columns:minmax(0,1.65fr) minmax(190px,1fr); grid-template-rows:minmax(0,1fr); gap:clamp(8px,2.8vw,42px); padding:0 max(12px,env(safe-area-inset-right)) 0 max(12px,env(safe-area-inset-left)); background:#14252b; color:#f7efdd}
+.painting-vista {position:absolute; z-index:-1; inset:-30px; background-size:cover; background-position:50% 27%; filter:blur(16px) saturate(.86) brightness(.28)}
+.painting-stage {position:relative; display:grid; place-items:center; min-width:0; min-height:0; overflow:hidden}
+.painting-stage img {position:absolute; display:block; inset:0; width:100%; height:100%; max-width:100%; max-height:100%; object-fit:contain; filter:drop-shadow(4px 0 17px #0d141c80)}
+.painting-close .painting-stage img {object-fit:cover; object-position:50% 9%}
+.painting-info {align-self:center; display:grid; gap:clamp(12px,4.6vh,40px); color:#eee7d5; min-width:0; max-height:100%; overflow:auto; padding:12px 0}
+.painting-info h2 {font:700 clamp(28px,5vw,68px)/1.16 var(--ui-font); letter-spacing:.12em; margin:2px 0}
+.painting-info>div>span,.painting-facts small {font-size:clamp(11px,1.45vw,19px); color:#dbc59a}
+.painting-facts {display:grid; gap:2px; border-top:1px solid #c6bba25c; padding-top:7px}
+.painting-facts b {font-size:clamp(13px,2.1vw,22px); font-weight:580; margin-bottom:4px}
+.painting-actions {display:flex; gap:5px; flex-wrap:wrap}
+.muster-view .life-portrait {display:block; padding:0; cursor:pointer; height:clamp(150px,45vh,440px); aspect-ratio:auto; background:transparent}
+.life-portrait img {width:100%; height:100%; object-fit:cover; object-position:50% 15%}
+.life-portrait span {position:absolute; bottom:5px; right:5px; padding:3px 6px; background:#14232bd6; color:#f5ecd6; border:1px solid #c8b98a9e; font:600 11px/1.2 var(--ui-font)}
+@media (orientation:landscape) and (max-height:500px) {
+  .muster-view .officer-gallery {inset:0 0 calc(42px + env(safe-area-inset-bottom,0px)); padding:5px max(9px,env(safe-area-inset-right)) 4px max(9px,env(safe-area-inset-left)); gap:3px}
+  .gallery-bar {gap:8px; padding-bottom:3px}
+  .officer-gallery .muster-library {grid-auto-columns:clamp(117px,calc((100vh - 132px)*.66),244px)}
+}
+@media(max-width:700px) {
+  .officer-gallery .btn,.officer-gallery .gallery-filters summary {min-height:33px; padding:4px 7px; font-size:12px}
+  .gallery-bar,.gallery-tools {gap:5px}
+  .gallery-search input {min-height:33px; padding:4px; font-size:12px}
+  .gallery-factions .btn {min-width:32px}
+  .gallery-caption {padding:5px}
+}
+@media(max-width:520px) and (orientation:portrait) {
+  .gallery-bar {flex-wrap:wrap}
+  .gallery-search {flex:0 0 100%}
+  .gallery-search input {flex:1}
+  .gallery-tools {flex-wrap:wrap}
+  .officer-gallery .muster-library {grid-auto-columns:min(71vw,260px)}
+  .painting-room {grid-template-columns:1fr; grid-template-rows:minmax(0,1fr) auto}
+  .painting-info {display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap; padding:6px}
+  .painting-info .painting-facts {display:none}
+}
+
+.roll-result-art {display:block; width:100%; height:clamp(105px,25vh,175px); object-fit:cover; object-position:50% 11%; border:1px solid #9c927474}

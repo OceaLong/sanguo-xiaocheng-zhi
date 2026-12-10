@@ -1,0 +1,45 @@
+.battle-theater {position:fixed; inset:0; isolation:isolate; overflow:hidden; z-index:20; color:#f1f5f5; background:#32433f; font-variant-numeric:tabular-nums}
+.replay-terrain {position:absolute; inset:0; overflow:hidden; background:#4f473c url('../art/field-replay.webp') center 15%/cover}
+.theater-strip,.theater-controls {position:absolute; left:0; right:0; display:flex; align-items:center; justify-content:space-between; gap:clamp(5px,2vw,24px); padding:5px max(9px,env(safe-area-inset-right)) 5px max(9px,env(safe-area-inset-left))}
+.theater-strip {top:0; padding-top:max(5px,env(safe-area-inset-top)); background:linear-gradient(180deg,#101819f5,#141b1cbe 62%,#1318144d);text-shadow:0 1px 3px #101413}
+.theater-side,.theater-loc {display:grid; line-height:1.2}
+.theater-side {min-width:15%; padding:2px 8px; border-left:3px solid #82b8cf}
+.theater-side.foe {text-align:right; border:0; border-right:3px solid #ce836a}
+.theater-side small,.theater-loc small,.theater-seek small {font-size:11px; color:#c4d2d5}
+.theater-side b {font-size:clamp(17px,2.7vw,29px)}
+.theater-loc {text-align:center}
+.theater-loc strong {font-size:clamp(15px,2vw,22px); letter-spacing:.05em}
+.battle-key,.theater-controls select,.theater-rates button {flex:none; color:#f0eee4; border:1px solid #c8b38a86; border-radius:4px; background:linear-gradient(160deg,#3a4140df,#192323e8); padding:5px 10px; min-height:35px; font:600 13px/1.2 var(--ui-font)}
+.theater-controls {bottom:0; padding-bottom:max(5px,env(safe-area-inset-bottom)); background:linear-gradient(0deg,#0c1517f7,#192122df 70%,#211d179c);border-top:1px solid #bba57d70}
+.theater-seek,.theater-transport,.theater-rates {display:flex; align-items:center; gap:4px; min-width:0}
+.theater-seek {flex-wrap:wrap}
+.theater-transport .battle-key {min-width:34px; font-size:17px}
+.theater-transport .play-switch {font-size:13px; min-width:56px; border-color:#9cc5cc}
+.theater-rates button {padding:4px 9px; min-width:31px}
+.theater-rates button[aria-pressed=true],.theater-controls>.battle-key[aria-pressed=true] {color:#fff2d5; border-color:#ddd0aa; background:#50594acc}
+.theater-controls :disabled {opacity:.48}
+.theater-story {position:absolute; top:clamp(63px,10vh,85px); left:max(9px,env(safe-area-inset-left)); max-width:min(495px,58vw); pointer-events:none}
+.battle-line {background:linear-gradient(95deg,#18231fe8,#272921bf); padding:5px 9px; border-left:2px solid #e8cc91; max-width:100%; font-size:13px}
+.battle-line p {margin-top:3px; line-height:1.45; color:#d7e2e4; font-size:12px}
+.battle-cutin {display:flex; margin-bottom:3px; width:max-content; max-width:100%; align-items:center; gap:8px; background:linear-gradient(90deg,#14232ef5,#1d3039f0 65%,#23353bbe); border-right:2px solid #b5a484; padding-right:10px; animation:cutin .16s ease-out}
+.battle-face {width:clamp(52px,8.5vw,99px); aspect-ratio:1; flex:none; display:block; background:var(--portrait) var(--portrait-position)/var(--atlas-size) no-repeat}
+.battle-cutin small,.battle-cutin strong {display:block}
+.battle-cutin small {color:#cbd9de;font-size:12px}.battle-cutin strong {color:#fff1d4;font-size:clamp(17px,2.6vw,28px);line-height:1.3}
+@keyframes cutin {from {transform:translateX(-5px)} to {transform:translateX(0)}}
+.theater-end {position:absolute; inset:0; display:grid; place-items:center; padding:12px; background:#102029bd}
+.theater-end[hidden] {display:none}.battle-finished .theater-controls,.battle-finished .theater-strip,.battle-finished .theater-story {visibility:hidden}
+.theater-result {display:grid; gap:8px; padding:14px 18px; width:min(460px,100%); max-height:100%; overflow:auto; border:1px solid #91a2a2; background:#22313af7}
+.theater-result small {letter-spacing:.13em; color:#c5d2d6}.theater-result h2 {font-size:25px; color:#e6cda2}
+.theater-result p {font-size:13px}.theater-result>div:last-child {display:flex; justify-content:flex-end; gap:6px}
+.theater-result-side {display:flex; flex-wrap:wrap; align-items:baseline; gap:7px 12px; border-top:1px solid var(--line); padding-top:5px; font-size:13px}
+@media (orientation:landscape) and (max-height:350px) {
+ .theater-story {top:53px; max-width:51vw}.battle-face {width:46px}.battle-line p {font-size:11px}
+ .theater-controls,.theater-strip {gap:4px}.battle-key,.theater-controls select,.theater-rates button {min-height:31px}
+}
+@media(max-width:525px) {
+ .theater-strip,.theater-controls {gap:4px}.theater-strip>.battle-key,.theater-controls select,.battle-key,.theater-rates button {font-size:11px; padding:4px 5px}
+ .theater-side {min-width:0;padding-inline:3px}.theater-controls {flex-wrap:wrap; justify-content:center}.theater-story {top:58px;max-width:83vw}
+ .theater-loc small {max-width:74px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+}
+
+.theater-strip,.theater-controls,.theater-story {z-index:3}.theater-end {z-index:4}

@@ -1,0 +1,21 @@
+.replay-terrain {position:relative;isolation:isolate;overflow:hidden;background:#63714f url("../art/field-replay.webp") center 53%/cover no-repeat}
+.replay-terrain::before {content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,#19222d15 0%,transparent 50%,#1c241919 100%)}
+.replay-terrain .battle-stage-layer,.replay-terrain .battle-placards,.replay-terrain .battle-miniatures {position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.battle-stage-layer {z-index:1}
+.battle-effects-layer {position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:none}
+.battle-miniatures {z-index:0}
+.battle-miniatures i {position:absolute;transform:translate(-50%,-50%);aspect-ratio:1;background-image:url("../art/replay-companies.webp");background-size:300% 200%;background-repeat:no-repeat}
+.replay-terrain.has-stage-gl .battle-miniatures {visibility:hidden}
+.battle-placards{z-index:2}
+.battle-placards span {position:absolute;transform:translate(-50%,-100%);white-space:nowrap;padding:1px 5px;color:white;background:#102932dc;border-left:2px solid #85d1e2;font:600 clamp(9px,1.4vw,13px)/1.4 system-ui,sans-serif;font-variant-numeric:tabular-nums;box-shadow:0 1px 2px #1117}
+.battle-placards .enemy {background:#452c25e3;border-color:#fb9879}
+.battle-placards .active {outline:1px solid #f8d58c;background:#403522e8}
+.battle-placards .depleted {opacity:.65}
+.replay-terrain::before {
+  background:radial-gradient(ellipse at 9% 15%,rgba(255,209,136,.15),transparent 26%),
+    linear-gradient(165deg,transparent 12%,rgba(248,204,139,.055) 22%,transparent 37%);
+  animation:replay-atmosphere 17s ease-in-out infinite alternate;
+}
+@keyframes replay-atmosphere{from{transform:translateX(-.5%);opacity:.55}to{transform:translateX(.8%);opacity:1}}
+.replay-terrain:not(.replay-running)::before{animation-play-state:paused}
+@media(prefers-reduced-motion:reduce){.replay-terrain::before{animation:none}.battle-cutin{animation:none}}

@@ -1,0 +1,5 @@
+.officer-life {min-width:0;max-width:48rem;align-self:center;line-height:1.72;color:#d4dee2}
+.officer-life small {color:#b4c2ca;font-size:.8rem;letter-spacing:.14em}
+.officer-life h3 {font-size:clamp(1.2rem,3vw,1.9rem);line-height:1.2;margin:.45em 0 .75em;color:#f6f0df}
+.officer-life p {font-size:clamp(.91rem,2vw,1.06rem);margin:0 0 .75em}
+.officer-life footer {border-top:1px solid #ffffff27;padding-top:.6em;font-size:.8rem;color:#c6b796}

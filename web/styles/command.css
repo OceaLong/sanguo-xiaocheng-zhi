@@ -1,0 +1,21 @@
+.city-page-tabs {overflow-x:auto;min-width:0}
+.city-page-tabs button {flex-shrink:0}
+.capital-panorama {position:relative;min-height:clamp(158px,37vh,390px);display:flex;align-items:end;background:linear-gradient(85deg,#0d1718bc,transparent 67%),url('../art/command-city.webp') 58% 54%/cover;border:1px solid #887f64}
+.capital-panorama>div {padding:clamp(13px,3vw,38px);text-shadow:0 2px 7px #111}
+.capital-panorama small,.duty-rank small {color:#ecce95;letter-spacing:.14em}
+.capital-panorama h2,.duty-rank h2 {font:600 clamp(28px,4.3vw,50px)/1.3 var(--display-font)}
+.capital-aside {display:grid;grid-template-columns:1.5fr 1fr;gap:10px;margin:10px 0}
+.capital-aside>div {display:grid;gap:5px}
+.city-force,.city-site-order {background:#26302b;border:1px solid var(--line);padding:8px 12px;text-align:left;color:var(--ink);min-height:48px}
+.city-force {display:flex;align-items:center;gap:10px}.city-force .company-face {width:39px;height:39px;flex:none}.city-force small,.city-site-order>* {display:block}
+.city-force small,.city-site-order small {color:var(--muted);font-size:12px}.city-force em {font:500 12px var(--ui-font);margin-left:auto;color:#e2c78c}
+.city-site-order span {margin-top:8px;color:var(--accent);font-size:12px}
+.duty-board {display:grid;grid-template-columns:minmax(170px,.65fr) minmax(0,1.4fr);gap:12px;align-items:start}
+.duty-rank {min-height:clamp(180px,38vh,355px);display:flex;align-items:end;background:linear-gradient(0deg,#151d1a 2%,#1e241bd4 39%,#1e241b19 88%),url('../art/campaign-pavilion.webp') 66% 43%/cover;border:1px solid var(--line)}
+.duty-rank>div {width:100%;padding:clamp(12px,2vw,26px)}.duty-rank h2{font-size:clamp(23px,3vw,36px);margin:5px 0 11px}
+.duty-rank b,.duty-rank p,.duty-date,.duty-items small {font-size:12px}
+.duty-rank progress {display:block;width:100%;height:6px;accent-color:#c5a366;margin:5px 0}.duty-date,.duty-rank p,.duty-items small{color:var(--muted)}
+.duty-items {padding:9px 14px;background:#222a26e8;border:1px solid var(--line);min-width:0}.duty-items article {border-top:1px solid #a49a7c48;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 0}
+.duty-items article h3 {font-size:16px}.duty-items article p,.duty-items em {font-size:12px}.duty-items em {font-style:normal;color:#e0c58d}.duty-items article .btn {min-width:75px;flex:none}.duty-date{padding-bottom:7px}
+@media(max-width:520px){.duty-board{grid-template-columns:1fr}.duty-rank{min-height:130px}.capital-aside{grid-template-columns:1fr}.city-page-tabs button{min-width:52px;padding:5px 8px}}
+@media(max-width:390px){.field-mode .nav-item{min-width:44px}.field-mode .dock{max-width:98vw}}

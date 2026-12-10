@@ -1,0 +1,18 @@
+name: 玩法或技术提案
+description: 讨论规则、交互或工程改进
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: 想改善什么
+      description: 请描述玩家场景或协作者遇到的问题。
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: 方案与验收
+      description: 建议的行为、怎样验证，以及对存档或其他系统的影响。
+    validations:
+      required: true

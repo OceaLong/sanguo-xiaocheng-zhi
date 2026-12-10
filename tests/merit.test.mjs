@@ -1,0 +1,100 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {claimDaily,claimRank,meritOverview} from '../web/domain/campaign/merit.js';
+import {openRewardSection,renderDuties} from '../web/ui/map/duties-view.js';
+import {handleMuster} from '../web/ui/officers/muster.js';
+import {createRoster} from '../web/domain/officers/roster.js';
+import {openSession} from '../web/platform/session.js';
+import {beginNextSeason} from '../web/domain/campaign/succession.js';
+import {advance,createSeasonWorld,order} from '../web/domain/campaign/world.js';
+
+const start=new Date(2026,9,14,23,59,58).getTime();
+const fresh=()=>({version:2,world:createSeasonWorld(start,22),roster:createRoster(22)});
+const task=(s,id)=>meritOverview(s).tasks.find(item=>item.id===id);
+const visit=(state,count)=>handleMuster({state,ui:{},render(){},act:fn=>fn(state)},'m-draw',{dataset:{count}});
+
+test('old saves expose the board, and only successful issued orders and draws count',()=>{
+  const state=fresh(),before=structuredClone(state),day=meritOverview(state).day;
+  assert.equal(day,'2026-10-14');
+  assert.deepEqual(state,before);
+  assert.ok(task(state,'attendance').canClaim);
+  assert.throws(()=>claimDaily(state,'scout',day),/尚未完成/);
+  assert.equal(order(state,'unknown').ok,false);
+  assert.ok(order(state,'scout',{tile:13,team:1}).ok);
+  assert.equal(order(state,'scout',{tile:13,team:1}).ok,false);
+  assert.equal(task(state,'order').done,1);
+  assert.ok(order(state,'scout',{tile:18,team:0}).ok);
+  assert.ok(task(state,'order').canClaim);
+  assert.equal(task(state,'scout').done,1);
+  state.roster.tickets=0;
+  assert.throws(()=>visit(state,5),/招募令不足/);
+  assert.equal(task(state,'visit').done,0);
+  state.roster.tickets=5;
+  visit(state,5);
+  assert.equal(task(state,'visit').done,1);
+});
+
+test('daily rewards unlock a rank and each grant survives save, reload and campaign succession',()=>{
+  const state=fresh(),day=meritOverview(state).day;
+  const tickets=state.roster.tickets,insight=state.roster.insight;
+  assert.throws(()=>claimRank(state,2),/尚未达到/);
+  assert.ok(order(state,'scout',{tile:13,team:1}).ok);
+  assert.ok(order(state,'scout',{tile:18,team:0}).ok);
+  for(const id of ['attendance','scout','order'])claimDaily(state,id,day);
+  const view=meritOverview(state);
+  assert.equal(view.xp,40);
+  assert.equal(view.level,2);
+  assert.equal(view.next.xp,90);
+  assert.deepEqual(claimRank(state,2),{tickets:1,insight:6});
+  assert.equal(state.roster.tickets,tickets+2);
+  assert.equal(state.roster.insight,insight+16);
+  const saved=JSON.parse(JSON.stringify(state));
+  saved.world.status='won';
+  beginNextSeason(saved,start,33);
+  assert.throws(()=>claimRank(saved,2),/已领取/);
+  assert.throws(()=>claimDaily(saved,'attendance',day),/已领取/);
+  assert.equal(meritOverview(saved).xp,40);
+});
+
+test('reward navigation distinguishes unclaimed daily and rank grants after claims and rollover',()=>{
+  const state=fresh(),day=meritOverview(state).day;
+  assert.equal(openRewardSection(meritOverview(state),'season'),'daily');
+  assert.match(renderDuties(state,{},start),/每日事务 · 1 可领/);
+  assert.ok(order(state,'scout',{tile:13,team:1}).ok);
+  assert.ok(order(state,'scout',{tile:18,team:0}).ok);
+  for(const id of ['attendance','scout','order'])claimDaily(state,id,day);
+  const earned=meritOverview(state);
+  assert.deepEqual([earned.readyDaily,earned.readyRanks],[0,1]);
+  assert.equal(openRewardSection(earned,'daily'),'ranks');
+  assert.match(renderDuties(state,{},start),/名望等级 · 1 可领/);
+  claimRank(state,2,start);
+  assert.doesNotMatch(renderDuties(state,{},start),/ 可领/);
+  assert.equal(openRewardSection(meritOverview(state),'season'),'season');
+  assert.deepEqual([meritOverview(state,start+3000).readyDaily,meritOverview(state,start+3000).readyRanks],[1,0]);
+});
+
+test('calendar rollover persists even for a finished season and rejects stale and repeated claims after a clock rollback',()=>{
+  const state=fresh();
+  state.world.status='won';
+  let raw=JSON.stringify(state),now=start,failed=false;
+  const open=()=>openSession({read:()=>raw,write:newRaw=>{if(failed)return false;raw=newRaw;return true}},()=>now,fresh,advance);
+  let session=open();
+  const first=meritOverview(session.state,now).day;
+  failed=true;
+  assert.throws(()=>session.act(s=>claimDaily(s,'attendance',first,now)),/存档写入失败/);
+  assert.equal(meritOverview(session.state,now).xp,0);
+  failed=false;
+  session.act(s=>claimDaily(s,'attendance',first,now));
+  now+=2500;
+  session.tick();
+  const next=meritOverview(session.state,now).day;
+  assert.equal(next,'2026-10-15');
+  assert.equal(JSON.parse(raw).merit.day,next);
+  assert.throws(()=>session.act(s=>claimDaily(s,'attendance',first,now)),/已刷新/);
+  session.act(s=>claimDaily(s,'attendance',next,now));
+  now=start;
+  session=open();
+  assert.equal(meritOverview(session.state,now).day,next);
+  assert.throws(()=>session.act(s=>claimDaily(s,'attendance',next,now)),/已领取/);
+  assert.equal(meritOverview(session.state,now).xp,20);
+});

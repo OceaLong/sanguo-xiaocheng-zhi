@@ -1,0 +1,11 @@
+三国小城志 / Sanguo Xiaocheng Zhi
+Copyright 2026 the Sanguo Xiaocheng Zhi contributors.
+
+Original project source code is licensed under the Apache License, Version 2.0.
+Game artwork, portraits and other non-code assets have separate permissions.
+See docs/development/rights.md in the repository or assets/legal/ASSETS.md in the APK.
+
+The Android distribution includes Godot Engine and the third-party components
+listed by Godot. Their license and copyright notices accompany this distribution.
+The bundled Noto Sans CJK SC and Noto Serif CJK SC font subsets are distributed
+under SIL Open Font License 1.1 with the notices in native3d/art/fonts/LICENSE.txt.

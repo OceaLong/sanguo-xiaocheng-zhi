@@ -1,0 +1,31 @@
+{
+  "versionName": "1.0.0",
+  "versionCode": 1,
+  "apkBytes": 48877038,
+  "sha256": "4f9910bc8b98804813ba036e21361c6608ba40bf2532371ff66e248403e3e599",
+  "device": "Android 15 ARM64 AOSP emulator",
+  "install": "fresh",
+  "offline": true,
+  "signedInstalledBytesMatch": true,
+  "seed": 3012512695,
+  "firstBattle": [
+    520,
+    488
+  ],
+  "capitalDay": 21,
+  "guest": {
+    "name": "小城",
+    "stars": 5,
+    "battles": 18,
+    "levelBeforeReset": 26
+  },
+  "windowCaptures": 20,
+  "coldBoot": {
+    "season": 2,
+    "previous": "won",
+    "officers": 11,
+    "tickets": 25,
+    "renown": 50
+  },
+  "rosterUnchangedAfterRestart": true
+}

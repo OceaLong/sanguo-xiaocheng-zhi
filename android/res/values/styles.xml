@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="river_ink">#131E27</color>
+    <style name="GameTheme" parent="@android:style/Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@color/river_ink</item>
+        <item name="android:statusBarColor">@color/river_ink</item>
+        <item name="android:navigationBarColor">@color/river_ink</item>
+        <item name="android:colorAccent">#7FB9CA</item>
+    </style>
+</resources>

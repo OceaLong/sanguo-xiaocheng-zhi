@@ -1,0 +1,25 @@
+name: 报告缺陷
+description: 提交可重复的问题或画面异常
+labels: [bug]
+body:
+  - type: input
+    id: environment
+    attributes:
+      label: 游戏版本与环境
+      placeholder: 例如 1.0.0，Android 15，设备型号或模拟器
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: 如何复现
+      description: 从哪个入口开始，点了哪些操作？若与时钟或重启有关请注明。
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: 实际表现与预期结果
+      description: 可附已去除私人信息的截图或日志。
+    validations:
+      required: true

@@ -1,0 +1,776 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "三国小城志 · 战役服务契约",
+    "version": "1.0.0",
+    "description": "供未来联网客户端与服务端实现的预留接口。现行 Android 版本使用本机规则及存储。示例为虚构的测试数据。"
+  },
+  "security": [
+    {
+      "playerSession": []
+    }
+  ],
+  "paths": {
+    "/v1/campaigns/{campaignId}": {
+      "parameters": [
+        {
+          "name": "campaignId",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "$ref": "#/components/schemas/Id"
+          }
+        }
+      ],
+      "get": {
+        "operationId": "getCampaign",
+        "summary": "读取当前玩家可见的战役快照",
+        "description": "状态、资源和部队以已提交的同一 revision 为准。仅返回调用者可见的地块。",
+        "x-required-permission": "campaign:read",
+        "responses": {
+          "200": {
+            "description": "当前可见的战役状态。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Snapshot"
+                },
+                "example": {
+                  "campaignId": "ba5186a2-3aa7-4ec6-ac12-1dc3c2a32b57",
+                  "revision": 42,
+                  "serverTime": "2026-12-10T02:00:00Z",
+                  "season": 1,
+                  "resources": {
+                    "grain": 2000,
+                    "wood": 770,
+                    "iron": 590
+                  },
+                  "armies": [
+                    {
+                      "id": 0,
+                      "name": "云麾军",
+                      "troops": 520,
+                      "activeOrderId": null
+                    }
+                  ],
+                  "tiles": [
+                    {
+                      "id": 13,
+                      "name": "麦汀",
+                      "owner": "neutral"
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthenticated"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          }
+        }
+      }
+    },
+    "/v1/campaigns/{campaignId}/orders": {
+      "parameters": [
+        {
+          "name": "campaignId",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "$ref": "#/components/schemas/Id"
+          }
+        }
+      ],
+      "post": {
+        "operationId": "issueOrder",
+        "summary": "提交侦察或出征意图",
+        "description": "玩家身份取自凭证。先核对成员及控制权，同一玩家和战役中的幂等键按请求字段（含 expectedRevision）去重。成功重试返回首次的 201 回执。首次请求在事务内核对版本并执行规则。",
+        "x-required-permission": "campaign:order",
+        "parameters": [
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "description": "每次新的发令意图生成一个 UUID，网络重试原样使用。"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/IssueOrder"
+              },
+              "example": {
+                "expectedRevision": 42,
+                "type": "march",
+                "armyId": 0,
+                "tileId": 13
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "军令已持久化。arrivesAt 为预计抵达时间，结果由结算产生。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OrderReceipt"
+                },
+                "example": {
+                  "campaignId": "ba5186a2-3aa7-4ec6-ac12-1dc3c2a32b57",
+                  "orderId": "45dd1b4d-ea31-447c-baeb-f06c8c685716",
+                  "revision": 43,
+                  "acceptedAt": "2026-12-10T02:00:00Z",
+                  "arrivesAt": "2026-12-10T02:05:00Z"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthenticated"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "409": {
+            "description": "旧版本须刷新快照。同一幂等键对应不同请求时拒绝执行。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "examples": {
+                  "stale": {
+                    "value": {
+                      "code": "REVISION_CONFLICT",
+                      "message": "请重新读取战役。",
+                      "currentRevision": 44
+                    }
+                  },
+                  "reused": {
+                    "value": {
+                      "code": "KEY_REUSED",
+                      "message": "同一幂等键已用于另一请求。"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "422": {
+            "$ref": "#/components/responses/Rejected"
+          }
+        }
+      }
+    },
+    "/v1/campaigns/{campaignId}/reports": {
+      "parameters": [
+        {
+          "name": "campaignId",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "$ref": "#/components/schemas/Id"
+          }
+        }
+      ],
+      "get": {
+        "operationId": "listReports",
+        "summary": "分页读取本玩家可见的战报",
+        "description": "可按军令过滤。按 resolvedAt、id 倒序稳定排序，游标绑定玩家、战役、筛选和首屏 atRevision。无结果返回空数组，末页 nextCursor 为 null。",
+        "x-required-permission": "campaign:read",
+        "parameters": [
+          {
+            "name": "orderId",
+            "in": "query",
+            "schema": {
+              "$ref": "#/components/schemas/Id"
+            }
+          },
+          {
+            "name": "cursor",
+            "in": "query",
+            "schema": {
+              "$ref": "#/components/schemas/Cursor"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100,
+              "default": 20
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "指定快照下的战报页。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ReportsPage"
+                },
+                "example": {
+                  "campaignId": "ba5186a2-3aa7-4ec6-ac12-1dc3c2a32b57",
+                  "atRevision": 44,
+                  "items": [
+                    {
+                      "id": "c384142a-3de4-49a8-bdeb-86841128c6e8",
+                      "orderIds": [
+                        "45dd1b4d-ea31-447c-baeb-f06c8c685716"
+                      ],
+                      "season": 1,
+                      "resolvedAt": "2026-12-10T02:05:00Z",
+                      "tileId": 13,
+                      "result": "victory",
+                      "summary": "云麾军攻克麦汀。",
+                      "strength": {
+                        "attacker": {
+                          "before": 520,
+                          "after": 408
+                        },
+                        "defender": {
+                          "before": 260,
+                          "after": 0
+                        }
+                      }
+                    }
+                  ],
+                  "nextCursor": null
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthenticated"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "playerSession": {
+        "type": "http",
+        "scheme": "bearer",
+        "description": "通过 HTTPS 携带玩家会话令牌。实现验证凭证有效期、玩家身份、战役成员关系和操作权限。"
+      }
+    },
+    "schemas": {
+      "Id": {
+        "type": "string",
+        "format": "uuid",
+        "description": "不透明的资源 ID，由服务端分配。"
+      },
+      "GameIndex": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 9007199254740991
+      },
+      "Revision": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 9007199254740991,
+        "description": "单个战役已提交的状态版本，跨季递增。与客户端画面 revision、存档格式及游戏发行版本独立。"
+      },
+      "UtcTime": {
+        "type": "string",
+        "format": "date-time",
+        "pattern": "Z$",
+        "description": "UTC 的 RFC 3339 时间，结算时间由服务端确定。"
+      },
+      "Army": {
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "troops",
+          "activeOrderId"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "$ref": "#/components/schemas/GameIndex"
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "troops": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "activeOrderId": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/Id"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        }
+      },
+      "Tile": {
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "owner"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "$ref": "#/components/schemas/GameIndex"
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "owner": {
+            "type": "string",
+            "enum": [
+              "self",
+              "rival",
+              "neutral"
+            ]
+          }
+        }
+      },
+      "Snapshot": {
+        "type": "object",
+        "required": [
+          "campaignId",
+          "revision",
+          "serverTime",
+          "season",
+          "resources",
+          "armies",
+          "tiles"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "campaignId": {
+            "$ref": "#/components/schemas/Id"
+          },
+          "revision": {
+            "$ref": "#/components/schemas/Revision"
+          },
+          "serverTime": {
+            "$ref": "#/components/schemas/UtcTime"
+          },
+          "season": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 9007199254740991
+          },
+          "resources": {
+            "type": "object",
+            "required": [
+              "grain",
+              "wood",
+              "iron"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "grain": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 9007199254740991
+              },
+              "wood": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 9007199254740991
+              },
+              "iron": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 9007199254740991
+              }
+            }
+          },
+          "armies": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Army"
+            }
+          },
+          "tiles": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Tile"
+            }
+          }
+        }
+      },
+      "IssueOrder": {
+        "type": "object",
+        "required": [
+          "expectedRevision",
+          "type",
+          "armyId",
+          "tileId"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "expectedRevision": {
+            "$ref": "#/components/schemas/Revision"
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "scout",
+              "march"
+            ]
+          },
+          "armyId": {
+            "$ref": "#/components/schemas/GameIndex"
+          },
+          "tileId": {
+            "$ref": "#/components/schemas/GameIndex"
+          }
+        }
+      },
+      "OrderReceipt": {
+        "type": "object",
+        "required": [
+          "campaignId",
+          "orderId",
+          "revision",
+          "acceptedAt",
+          "arrivesAt"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "campaignId": {
+            "$ref": "#/components/schemas/Id"
+          },
+          "orderId": {
+            "$ref": "#/components/schemas/Id"
+          },
+          "revision": {
+            "$ref": "#/components/schemas/Revision"
+          },
+          "acceptedAt": {
+            "$ref": "#/components/schemas/UtcTime"
+          },
+          "arrivesAt": {
+            "$ref": "#/components/schemas/UtcTime"
+          }
+        }
+      },
+      "Strength": {
+        "type": "object",
+        "required": [
+          "before",
+          "after"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "before": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "after": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          }
+        }
+      },
+      "Report": {
+        "type": "object",
+        "required": [
+          "id",
+          "orderIds",
+          "season",
+          "resolvedAt",
+          "tileId",
+          "result",
+          "summary"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "$ref": "#/components/schemas/Id"
+          },
+          "orderIds": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Id"
+            },
+            "uniqueItems": true
+          },
+          "season": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 9007199254740991
+          },
+          "resolvedAt": {
+            "$ref": "#/components/schemas/UtcTime"
+          },
+          "tileId": {
+            "$ref": "#/components/schemas/GameIndex"
+          },
+          "result": {
+            "type": "string",
+            "enum": [
+              "victory",
+              "defeat",
+              "scouted",
+              "withdrawn"
+            ]
+          },
+          "summary": {
+            "type": "string",
+            "minLength": 1
+          },
+          "strength": {
+            "type": "object",
+            "required": [
+              "attacker",
+              "defender"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "attacker": {
+                "$ref": "#/components/schemas/Strength"
+              },
+              "defender": {
+                "$ref": "#/components/schemas/Strength"
+              }
+            }
+          }
+        },
+        "if": {
+          "properties": {
+            "result": {
+              "enum": [
+                "victory",
+                "defeat"
+              ]
+            }
+          }
+        },
+        "then": {
+          "required": [
+            "strength"
+          ]
+        },
+        "else": {
+          "not": {
+            "required": [
+              "strength"
+            ]
+          }
+        }
+      },
+      "Cursor": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 512
+      },
+      "ReportsPage": {
+        "type": "object",
+        "required": [
+          "campaignId",
+          "atRevision",
+          "items",
+          "nextCursor"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "campaignId": {
+            "$ref": "#/components/schemas/Id"
+          },
+          "atRevision": {
+            "$ref": "#/components/schemas/Revision"
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Report"
+            },
+            "maxItems": 100
+          },
+          "nextCursor": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/Cursor"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        }
+      },
+      "Error": {
+        "type": "object",
+        "required": [
+          "code",
+          "message"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "code": {
+            "type": "string",
+            "enum": [
+              "INVALID_REQUEST",
+              "UNAUTHENTICATED",
+              "FORBIDDEN",
+              "NOT_FOUND",
+              "REVISION_CONFLICT",
+              "KEY_REUSED",
+              "ORDER_UNAVAILABLE"
+            ]
+          },
+          "message": {
+            "type": "string",
+            "minLength": 1
+          },
+          "currentRevision": {
+            "$ref": "#/components/schemas/Revision"
+          }
+        },
+        "if": {
+          "properties": {
+            "code": {
+              "const": "REVISION_CONFLICT"
+            }
+          }
+        },
+        "then": {
+          "required": [
+            "currentRevision"
+          ]
+        },
+        "else": {
+          "not": {
+            "required": [
+              "currentRevision"
+            ]
+          }
+        }
+      }
+    },
+    "responses": {
+      "BadRequest": {
+        "description": "请求字段、幂等键或分页游标无效。",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            },
+            "example": {
+              "code": "INVALID_REQUEST",
+              "message": "请重新请求第一页或修正输入。"
+            }
+          }
+        }
+      },
+      "Unauthenticated": {
+        "description": "凭证缺失、失效或过期。",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            },
+            "example": {
+              "code": "UNAUTHENTICATED",
+              "message": "需要有效的玩家凭证。"
+            }
+          }
+        },
+        "headers": {
+          "WWW-Authenticate": {
+            "required": true,
+            "schema": {
+              "type": "string",
+              "example": "Bearer"
+            }
+          }
+        }
+      },
+      "Forbidden": {
+        "description": "战役成员缺少该操作所需权限。",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            },
+            "example": {
+              "code": "FORBIDDEN",
+              "message": "没有向该战役发令的权限。"
+            }
+          }
+        }
+      },
+      "NotFound": {
+        "description": "战役不存在或对当前玩家不可见。",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            },
+            "example": {
+              "code": "NOT_FOUND",
+              "message": "未找到战役。"
+            }
+          }
+        }
+      },
+      "Rejected": {
+        "description": "满足版本前提，军令仍因资源、队伍或目标条件被规则拒绝，无扣费。",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            },
+            "example": {
+              "code": "ORDER_UNAVAILABLE",
+              "message": "此队已有在途军令。"
+            }
+          }
+        }
+      }
+    }
+  }
+}

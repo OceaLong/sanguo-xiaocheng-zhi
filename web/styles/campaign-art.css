@@ -1,0 +1,146 @@
+/* Evening campaign palette, shared by the field and the command pavilion. */
+:root {
+  --display-font:"Noto Serif CJK SC","Songti SC","STSong","Noto Serif",serif;
+  --ink:#f6f0e3; --muted:#c6c2b5; --line:#58574c; --paper:#282b28; --raised:#373a33;
+  --accent:#dfc887; --command:#9e4738; --alert:#f1b09a; background:#191c1b;
+}
+body {background:#1c201e url('../art/campaign-pavilion.webp') 58% center/cover fixed no-repeat}
+#game:not(.field-mode) {min-height:100vh;background:linear-gradient(100deg,#131a19f7,#151a18de 50%,#191c18ab)}
+#game .page-title h1,.brand strong,.field-brand strong,.field-location b,.campaign-atlas h1,.atlas-index h2,.muster-sections h2 {font-family:var(--display-font);letter-spacing:.09em}
+.mast {background:linear-gradient(100deg,#181d1bec,#313229db,#211e19ed);border-color:#b99d6a48}
+.brand-seal {color:#ffe6ba;background:#903d31;box-shadow:inset 0 0 0 1px #d9976b85}
+.season,.resource span {color:#d5cebe}.season b,.resource i,.report-heading .war-result {color:#e1c587}
+.resource-bar {background:#262922e8;border-color:#77725a66}.resource:not(:last-child):after{background:#afa88a4d}
+.game-main>.page-title,.report-sheet>.page-title {
+  background:linear-gradient(88deg,#1d2420 4%,#1e2520b3 51%,#28221b35),url('../art/campaign-pavilion.webp') 77% 53%/cover;
+  padding:clamp(12px,2.4vh,28px) clamp(14px,2vw,28px);min-height:77px;border-left:3px solid #c9a66a;border-bottom:1px solid #b5a17d60;
+}
+.eyebrow,.subhead {color:#d4c392}.panel,.card {background:linear-gradient(110deg,#292e29f7,#242723f5);border-color:#a4a18a45}
+.dock {background:#1b1e1bea;border-color:#9d94765c}.nav-item {color:#d5cebb}.nav-item.current {background:#3e4031;border-top-color:#e1c18a;color:#fff2cc}
+.btn,.team,.report-search input {background-color:#333730;border-color:#776e58;color:#f3ecdc}
+.btn.primary,.field-bottom-actions .field-command {background:linear-gradient(108deg,#ab5541,#82372c);border-color:#cd926a;color:#fff3dc}
+.team.active,.btn[aria-pressed=true],.city-page-tabs button[aria-pressed=true],.report-filters button[aria-pressed=true] {background:#414334;color:#f4dfa6;border-color:#aa9c74}
+.order-button:not(:disabled){background:linear-gradient(100deg,#3f5449,#35473d);border-color:#849980}
+.city-building-name svg,.city-economy th svg,.land-coordinates,.queue-entry time {color:#d5be88}
+.tier-track button:not(.built):not(.running){background:#343830;color:#d6d0bc;border-color:#6c6a54}
+.tier-track button[aria-pressed=true]{outline-color:#e9cf92}
+.sheet,.field-shell .field-drawer {background:linear-gradient(120deg,#272c28fc,#20231ffc);border-color:#a59872a6}
+#game.field-mode {
+  --edge:#d5bc8266;--hud-panel:linear-gradient(108deg,#272a24f2,#171e1be8);
+  --hud-ink:#fff5e4;--hud-secondary:#ded4bf;--hud-accent:#eed59e;
+}
+.field-shade {background:linear-gradient(180deg,#1619122e,transparent 19%,transparent 77%,#16171099)}
+.field-bar {background:linear-gradient(95deg,#222820f5,#32352bcf 70%,#322d24c4);border-color:#d9c59569}
+.field-brand .valley-sigil {background:linear-gradient(145deg,#bb6149,#79372b);color:#f6ddb2;width:32px;height:37px;clip-path:polygon(0 0,100% 0,100% 81%,50% 100%,0 81%);box-shadow:inset 0 2px #dfaa74}
+.field-stock>i {color:#c8c5ab}.field-stock.grain>i {color:#f0ce84}.field-stock.wood>i {color:#aac99c}.field-stock.tickets>i {color:#efad80}
+.field-stock small,.field-brand small {color:#d1c9b5}.field-stock em {color:#cae0ae}.field-stock b {font-weight:600}
+.field-mission {border:0;border-left:2px solid #d6b174;background:linear-gradient(90deg,#3c3421ef,#28281fe6);border-radius:0;color:#ffdfaa}
+.field-company {position:relative;gap:7px;padding:0 6px 0 0;border:0;border-bottom:1px solid #a5946b80;border-radius:0;background:linear-gradient(100deg,#2e322c,#20271ee0)}
+.field-company.chosen {background:linear-gradient(104deg,#53553aee,#272e22ef);box-shadow:inset 0 1px #d0bb76ad,0 2px 5px #15191170}
+.field-company .company-face {align-self:stretch;aspect-ratio:auto;flex-basis:32%;border-radius:0;clip-path:polygon(0 0,100% 0,86% 100%,0 100%)}
+.company-lines b {color:#f2e5c7;font-family:var(--display-font)}.company-lines small {color:#d0cebe}.company-lines .company-status {color:#bad4ae}
+.field-bar .field-guide,.field-tool-row button {color:#ede0b9}.field-location .loc-diamond {border-color:#f0d7a3;background:#797754}
+.field-location small {color:#faf1d6}.field-location b {text-shadow:0 2px 4px #282016}
+.field-pin .standard {background:#6c6052}.field-pin.player .standard {background:#346851;border-top-color:#afd7a9}
+.field-pin.city .place-name {border-color:#ccb4869c;background:#282c23ef;color:#f5e6c4}.field-pin.enemy .place-name {background:#542e27e8}
+.field-pin.selected .place-name {background:#364539f5;outline-color:#ffe1a4}
+.field-march {color:#b8eee0}.field-march path {stroke:#b8eee0}
+.territory-glow {pointer-events:none;fill:none;stroke-linejoin:round;opacity:.36}
+.border-wash {stroke-width:7;vector-effect:non-scaling-stroke}.border-wash.player {stroke:#beebc5}.border-wash.enemy {stroke:#f9895e}
+.area {stroke:#ebe3b234;stroke-width:.75}.area.player {fill:#598b7524;stroke:#b2ebbf;stroke-width:1.4}
+.area.enemy {fill:#b15b4324;stroke:#f59878;stroke-width:1.4}.area.selected {stroke:#ffdea1;fill:#ebc58219;stroke-width:2}
+.field-tools .mini-region,.field-tool-row {border-color:#c1aa79aa;border-radius:1px}.mini-region>span {color:#eddaaa}
+.field-shell .field-drawer>header {background:linear-gradient(100deg,#3d4031,#252a23);border-color:#aa98705c;color:#fae9bf}
+.field-mode .dock {background:linear-gradient(110deg,#1d271fef,#272a22ee);border:1px solid #c4af7e99;border-radius:2px}
+.field-mode .nav-item {color:#e9e0c8}.field-mode .nav-item.current {background:linear-gradient(105deg,#625e41,#494d37);color:#fff1c8;box-shadow:inset 0 2px #e2bf77}
+.field-bottom-actions .march-book {background:linear-gradient(110deg,#32362bee,#20271ded)}
+button:focus-visible,select:focus-visible,input:focus-visible {outline:2px solid #fae4a8;outline-offset:1px}
+@media (orientation:landscape) and (max-height:470px){
+  .game-main>.page-title,.report-sheet>.page-title {min-height:50px;padding:7px 12px}
+  .field-brand .valley-sigil {width:25px;height:30px}.valley-sigil svg {max-width:100%;max-height:100%}
+}
+@media (orientation:portrait){.field-brand .valley-sigil{width:21px;height:25px}.valley-sigil svg{max-width:100%;max-height:100%}}
+
+/* The atlas projects live ownership and orders onto the survey relief. */
+#game.atlas-mode .dock {display:none}
+.campaign-atlas {
+  position:fixed;inset:0;display:flex;flex-direction:column;padding:clamp(10px,2.4vh,24px) clamp(12px,2vw,34px);
+  background:linear-gradient(95deg,#1b231fef,#222a24cb),url('../art/campaign-pavilion.webp') center/cover;color:#f1e7cf;
+}
+.atlas-header {display:flex;align-items:center;gap:12px;padding:0 0 clamp(7px,1.6vh,18px);border-bottom:1px solid #c6ab745c}
+.atlas-header h1 {font-size:clamp(20px,3vh,38px);line-height:1.28}.atlas-header p,.atlas-index-head small {font-size:11px;color:#c5c0a6}
+.atlas-emblem {display:grid;place-items:center;align-self:stretch;padding:0 6px;border-top:2px solid #e1c387;background:linear-gradient(#85523b,#553928);color:#ffdf9e}
+.atlas-header button,.atlas-coordinate button {display:flex;align-items:center;gap:6px;min-height:34px;padding:4px 12px;background:#414633;border:1px solid #aa99736b;color:#f9eac7}
+.atlas-header button {margin-left:auto}.atlas-body {flex:1;display:grid;grid-template-columns:minmax(0,1fr) clamp(200px,27%,390px);gap:clamp(8px,1.3vw,24px);min-height:0;padding-top:clamp(8px,1.7vh,20px)}
+.atlas-board {align-self:stretch;position:relative;min-height:0;display:flex;align-items:center;overflow:hidden;background:#242e28;border:1px solid #ab976c8f;box-shadow:inset 0 0 35px #101710aa}
+.atlas-map {width:100%;height:100%;display:block}
+.atlas-region {fill:#d4c29012;stroke:#3b403675;stroke-width:2;cursor:pointer}
+.atlas-region.player {fill:#20826585;stroke:#c1edab;stroke-width:3}.atlas-region.enemy {fill:#a4423090;stroke:#ed9f6c;stroke-width:3}
+.atlas-region.dim {opacity:.36}.atlas-pin {cursor:pointer;color:#443f2c}.atlas-pin.player {color:#203e2e}.atlas-pin.enemy {color:#622e25}
+.atlas-pin.dim {opacity:.38}.atlas-dot,.atlas-fort {fill:currentColor;stroke:#f2e1b4;stroke-width:3;paint-order:stroke fill}
+.atlas-halo {fill:none;stroke:#ffd674;stroke-width:4}.atlas-hit {fill:transparent}
+.atlas-place {font:700 31px var(--display-font);fill:#fff0c9;stroke:#292b20;stroke-width:6;stroke-linejoin:round;paint-order:stroke fill;text-anchor:middle}
+.atlas-news-dot {fill:#ffe292;stroke:#382f1f;stroke-width:2}.atlas-route {pointer-events:none;fill:none;stroke:#c8ffce;stroke-width:6;stroke-dasharray:14 10}.atlas-route.enemy {stroke:#ed905e}
+.atlas-legend,.atlas-north {position:absolute;font-size:11px;color:#f3e9cb;background:#232a20e8;border:1px solid #b3a57575;pointer-events:none}
+.atlas-legend {left:8px;bottom:7px;padding:4px 7px;display:flex;gap:9px}.atlas-legend span:before {content:"";display:inline-block;width:7px;height:7px;margin-right:4px;background:#958d6e}
+.atlas-legend .player:before {background:#75b893}.atlas-legend .enemy:before {background:#cf7a5b}.atlas-legend .news:before {background:#edd28b;border-radius:50%}
+.atlas-north {right:8px;top:8px;padding:2px 5px}
+.atlas-index {display:flex;flex-direction:column;min-height:0;background:#232a22eb;border:1px solid #a3986f66}
+.atlas-index-head,.atlas-entry,.atlas-filters,.atlas-coordinate {display:flex;align-items:center}
+.atlas-index-head {justify-content:space-between;margin:9px 11px 5px}.atlas-index-head h2 {font-size:clamp(15px,2vh,22px)}
+.atlas-filters {padding:0 6px 6px;gap:2px;border-bottom:1px solid #ad9b705c}
+.atlas-filters button {flex:1;white-space:nowrap;background:transparent;border:0;border-bottom:2px solid transparent;color:#d2cdb6;padding:6px 0;font-size:12px}
+.atlas-filters button[aria-pressed=true] {color:#ffe6b5;border-color:#e4c27a;background:#c7ae7615}
+.atlas-entries {flex:1;overflow:auto;overscroll-behavior:contain;min-height:0;scrollbar-width:thin}
+.atlas-entry {width:100%;gap:8px;text-align:left;padding:8px;margin:0;background:transparent;border:0;border-bottom:1px solid #807d624a;color:#eee6ca}
+.atlas-entry i {display:grid;place-content:center;width:28px;height:30px;color:#ddcb9f;background:#45483a}
+.atlas-entry.player i{background:#345344;color:#b3dbbd}.atlas-entry.enemy i{background:#654135;color:#efc4a8}
+.atlas-entry span {min-width:0}.atlas-entry b,.atlas-entry small{display:block}
+.atlas-entry small {font-size:10px;color:#c0c2ac;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:17vw}
+.atlas-entry em {font:11px var(--ui-font);font-variant-numeric:tabular-nums;margin-left:auto;color:#cdbd92}
+.atlas-coordinate {gap:5px;border-top:1px solid #aa956365;padding:7px}
+.atlas-coordinate label{min-width:0;flex:1;display:grid;font-size:10px;color:#c6bea3}.atlas-coordinate input {width:100%;min-width:0;color:#fff1cf;background:#1c231d;border:1px solid #77765a;padding:4px;font:13px var(--ui-font)}
+.atlas-coordinate button {align-self:end;font-size:12px;min-height:26px;padding:4px 8px}
+.atlas-empty {margin:14px 10px;font-size:13px;color:#c9c1a9}
+@media(orientation:portrait){
+ .campaign-atlas{padding:10px}.atlas-body{grid-template-columns:1fr;grid-template-rows:minmax(0,42%) minmax(0,1fr)}
+ .atlas-entry small{max-width:64vw}.atlas-index-head{margin:5px 10px}.atlas-legend{font-size:10px}
+}
+.city-ledger-head {
+  margin-bottom:12px;padding:10px 14px;border-left:3px solid #bca16d;border-bottom:1px solid #ad967157;
+  background:linear-gradient(90deg,#1f2722f2,#232822ad 65%,#2a251c50),url('../art/campaign-pavilion.webp') 70% 49%/cover;
+}
+.city-ledger-head .city-page-tabs {margin-bottom:0}
+.report-list {gap:5px}.report-row {background:linear-gradient(96deg,#343831e8,#232824f2);border-color:#938c6b56}
+.report-type {background:#434738;border-color:#aa9d6e;color:#ede2be}.report-force {background:linear-gradient(105deg,#363b32,#2a2d28);border-color:#bf926b}.report-force.defender {border-color:#8bb59b}
+.report-tools .watch-fight {background:#364e42;color:#edebd5;border-color:#89997e}
+.tier-track button.built {color:#d3e8cc;background:#345441}
+.roll-board>.muster-head,.muster-sections {
+ background:linear-gradient(100deg,#252d26ea,#272a23b3 65%,#342c2059),url('../art/campaign-pavilion.webp') 72% 54%/cover;
+}
+.roll-board>.muster-head {padding:8px 12px;border-left:3px solid #baa172}
+@media(orientation:landscape) and (max-height:440px) {
+ .city-ledger-head{padding:5px 9px;margin-bottom:6px}
+}
+.report-list {grid-template-columns:minmax(0,1fr)}
+.report-row {min-width:0}
+.store-row {overflow:hidden;gap:5px;padding:0 9px 9px;background:linear-gradient(120deg,#353a31,#252b24);border-color:#8e806056}
+.store-bin-top {position:relative;height:clamp(62px,12vh,125px);overflow:hidden;margin:0 -9px 3px;border-bottom:1px solid #c0a16960;background:#282c25}
+.supply-still {width:100%;height:100%;object-fit:cover;object-position:center 57%}
+.store-bin-top b {position:absolute;bottom:0;right:0;padding:0 6px;background:#22271de8;color:#ffeac2;text-shadow:0 1px 3px #191a16}
+.store-row>strong,.manual-row strong {color:#f4deb3;font-family:var(--display-font)}
+.store-copy,.manual-equip {background:#30372d;border-color:#796e55}
+.manual-shelf>.muster-head {min-height:52px;padding:7px 11px;border-left:3px solid #ac915d;background:linear-gradient(90deg,#2a3228 5%,#293329b0 60%,#41382440),url('../art/supply-chart.webp') right 48%/auto 220% no-repeat,#2a3027}
+.manual-row {background:linear-gradient(104deg,#383d32,#2b3029);border-color:#8b84605c}
+.manual-row>b {color:#e7d2a4;border-left-color:#827858}
+.manual-row small,.manual-row span span,.store-row>span {color:#c7c8b8}
+.battle-cutin {
+  isolation:isolate;position:relative;display:flex;align-items:flex-end;overflow:hidden;
+  width:clamp(124px,23vw,310px);height:clamp(75px,29vh,228px);padding:0;border:1px solid #d4b4779c;
+  background:#262e28;box-shadow:0 4px 15px #13181069;
+}
+.battle-cutin .battle-face {position:absolute;inset:0;z-index:-2;display:block;width:100%;height:100%;object-fit:cover;object-position:50% 7%;background:none}
+.battle-cutin::before {content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,#15201afa 1%,#1b261bd9 16%,#13251c2b 49%,transparent 73%)}
+.battle-cutin>div {padding:3px 8px 5px}.battle-cutin small {color:#eee1c0;font-size:clamp(9px,1.2vw,13px)}
+.battle-cutin strong {color:#fff1cd;font:700 clamp(16px,2.3vw,30px)/1.2 var(--display-font);text-shadow:0 1px 3px #232117}
+@media(prefers-reduced-motion:reduce){.battle-cutin{animation:none}}
